@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Batu Saribay: projects, agent guidelines, and README template.">
+<meta name="description" content="Batu Saribay: contact, crypto, projects, agent guidelines, and README template.">
 <title>Batu Saribay</title>
 <link rel="stylesheet" href="style.css">
 <script>
@@ -17,16 +17,35 @@ try {
   }
 } catch (error) {}
 </script>
-<noscript><style>.keys { display: none; }</style></noscript>
+<noscript><style>.js-only { display: none; }</style></noscript>
 </head>
 <body>
-<header>
-  <h1>Batu Saribay</h1>
-  <p class="contact"><a href="mailto:batusaribay@gmail.com">batusaribay@gmail.com</a></p>
-  <p class="contact">XMR <code>8B86A6HgMiaLDUqLGgJ1359i8nV54Rd3cWRE6ZNepsjY94vCimXUcVeVfX4h6drv446fGGoaFxaLhXXLYYxMuzNyCcRBpRW</code></p>
-</header>
+<div class="bar" role="note" aria-label="Keyboard shortcuts">
+  <span class="js-only"><kbd>hjkl</kbd> move</span>
+  <span><kbd>up</kbd> <kbd>down</kbd> scroll</span>
+  <span class="js-only"><kbd>enter</kbd> open</span>
+  <span class="js-only"><kbd>t</kbd> theme: <span id="theme-name">black</span></span>
+</div>
+<p class="cmd"><span class="prompt">$</span> whoami</p>
+<h1>Batu Saribay</h1>
+<p class="cmd"><span class="prompt">$</span> ls</p>
+<nav class="ls" aria-label="Categories">
+  <a href="#contact">contact</a>
+  <a href="#crypto">crypto</a>
+  <a href="#projects">projects</a>
+  <a href="#guidelines">guidelines</a>
+  <a href="#template">template</a>
+</nav>
 <main>
-  <section aria-labelledby="projects-heading">
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">contact</h2>
+    <p class="kv"><span class="key">email</span><a href="mailto:batusaribay@gmail.com">batusaribay@gmail.com</a></p>
+  </section>
+  <section id="crypto" aria-labelledby="crypto-heading">
+    <h2 id="crypto-heading">crypto</h2>
+    <p class="kv"><span class="key">XMR</span><code>8B86A6HgMiaLDUqLGgJ1359i8nV54Rd3cWRE6ZNepsjY94vCimXUcVeVfX4h6drv446fGGoaFxaLhXXLYYxMuzNyCcRBpRW</code></p>
+  </section>
+  <section id="projects" aria-labelledby="projects-heading">
     <h2 id="projects-heading">projects</h2>
     <div class="grid">
       <article class="card">
@@ -81,8 +100,8 @@ try {
       </article>
     </div>
   </section>
-  <section aria-labelledby="agents-heading">
-    <h2 id="agents-heading">agent guidelines</h2>
+  <section id="guidelines" aria-labelledby="guidelines-heading">
+    <h2 id="guidelines-heading">guidelines</h2>
     <pre class="doc">Replies:
 * English
 * Plain text
@@ -117,8 +136,8 @@ Coding:
 * Prefer the simplest design that satisfies constraints. Reject unnecessary dependencies and abstractions.
 </pre>
   </section>
-  <section aria-labelledby="template-heading">
-    <h2 id="template-heading">readme template</h2>
+  <section id="template" aria-labelledby="template-heading">
+    <h2 id="template-heading">template</h2>
     <pre class="doc"># {name}
 
 &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;.
@@ -172,7 +191,6 @@ This project is licensed under the [MIT License](LICENSE).
 </pre>
   </section>
 </main>
-<p class="keys"><kbd>hjkl</kbd> move, <kbd>enter</kbd> open, <kbd>t</kbd> theme: <span id="theme-name">black</span></p>
 <script>
 const themes = ["black", "white", "everforest", "solitude"];
 const root = document.documentElement;

@@ -1,7 +1,7 @@
 # batusaribay.github.io
 
-A static personal site: projects, contact, agent guidelines, and the README
-template.
+A static personal site: contact, crypto, projects, agent guidelines, and the
+README template.
 
 ## Why this exists
 
@@ -16,6 +16,10 @@ reference documents in one place.
 contact details, and fills `template.html`. It also inlines `content/agents.md`
 and `content/readme-template.md`. The result is a plain `index.html` and
 `style.css`, with no framework and no runtime dependencies.
+
+The page is laid out as a terminal with a prompt, five categories (contact,
+crypto, projects, guidelines, template), and a keybind bar that stays at the
+top while scrolling.
 
 Previews are the images each repository keeps at the top of its README:
 `preview.png` by default, `demo.gif` for `saturn-art`. They are loaded from
@@ -33,8 +37,9 @@ is kept in `localStorage`. A first visit follows `prefers-color-scheme`.
 
 About forty lines of inline JavaScript handle vim-style navigation: `h` `j`
 `k` `l` move between projects along the visible grid, `Enter` opens the
-focused project, `Escape` clears focus. The arrow keys scroll the page. Without
-JavaScript the page is a plain list of links.
+focused project, `Escape` clears focus. The bar lists the keys and reminds you
+that the arrow keys scroll normally. Without JavaScript the page is a plain
+list of links.
 
 ## Usage
 
@@ -52,6 +57,8 @@ deployed copy from the current profile README.
 * Only rows pointing at `https://github.com/batusaribay/<name>` are accepted.
 * A new preview filename must be added to `PREVIEW` in `build.mjs`.
 * The docs live in `content/agents.md` and `content/readme-template.md`.
+* Preview images keep their own colors: dark background, green `$` prompt,
+  white and gray text. The site does not tint them.
 * The look is character based: monospace type, box-drawing panel borders with
   the project name on the top edge, square corners, no icons.
 * Theme palettes come from Omarchy's `colors.toml` files. `black` uses the

@@ -153,17 +153,16 @@ function parseProjects(text) {
 
 function contact(text) {
   const email = /\[[^\]]*\]\(mailto:([^)]+)\)/.exec(text)?.[1];
+  const value = email
+    ? `<a href="mailto:${escape(email)}">${escape(email)}</a>`
+    : "not set";
+  return `    <p class="kv"><span class="key">email</span>${value}</p>`;
+}
+
+function crypto(text) {
   const xmr = /XMR:\s*`([^`]+)`/.exec(text)?.[1];
-  const lines = [];
-  if (email) {
-    lines.push(
-      `  <p class="contact"><a href="mailto:${escape(email)}">${escape(email)}</a></p>`,
-    );
-  }
-  if (xmr) {
-    lines.push(`  <p class="contact">XMR <code>${escape(xmr)}</code></p>`);
-  }
-  return lines.join("\n");
+  const value = xmr ? `<code>${escape(xmr)}</code>` : "not set";
+  return `    <p class="kv"><span class="key">XMR</span>${value}</p>`;
 }
 
 function card(project) {
@@ -200,6 +199,7 @@ function main() {
     projects.map(card).join("\n"),
   );
   document = replaceAll(document, "{{CONTACT}}", contact(readme));
+  document = replaceAll(document, "{{CRYPTO}}", crypto(readme));
   document = replaceAll(document, "{{AGENTS}}", escape(agents));
   document = replaceAll(document, "{{README_TEMPLATE}}", escape(readmeTemplate));
 
