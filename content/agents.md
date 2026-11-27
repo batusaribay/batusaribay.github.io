@@ -10,7 +10,7 @@ Coding:
 * Add script to the path
 * Running the program with no argument prints help
 * Projects path ~/Projects/
-* Scipts path ~/Work/
+* Scipts path ~/Work/scripts/
 * Color: terminal palette, ANSI attributes only. Help output: plain, no color, no attributes.
 * Best, Perfect, Secure, fast, minimal, compact, predictable, scriptable, automatable, composable, stable, non-interactive, generic, lightweight, universal, structured, reliable, precise, remote-friendly, reproducible
 * Descriptions: "A Rust CLI for <purpose>" or "A Rust CLI to <action>"
@@ -19,7 +19,6 @@ Coding:
 * README follows `README.template.md`: fixed section order, no extra sections
 * Comments only when essential
 * Prefer the simplest design that satisfies constraints. Reject unnecessary dependencies and abstractions.
-* 
 
 Replies:
 * English
