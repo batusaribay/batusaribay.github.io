@@ -32,9 +32,9 @@ the build, and deploys `_site` to GitHub Pages. It runs on every push, on
 demand, and daily at 06:30 UTC, thirty minutes after the profile repository
 syncs its table.
 
-The page has four themes, black (Omarchy's vantablack palette), white,
-everforest, and solitude. `t` cycles forward, `T` cycles back, and the choice
-is kept in `localStorage`. A first visit follows `prefers-color-scheme`.
+The page has three themes: black (Omarchy's vantablack palette), everforest,
+and solitude. Black is the default. `t` cycles forward, `T` cycles back, and
+the choice is kept in `localStorage`.
 
 About forty lines of inline JavaScript handle vim-style navigation: `h` `j`
 `k` `l` move between projects along the visible grid, `Enter` opens the

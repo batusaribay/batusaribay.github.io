@@ -7,15 +7,6 @@
   --line: #222222;
   --line-hover: #6e6e6e;
 }
-html[data-theme="white"] {
-  color-scheme: light;
-  --bg: #ffffff;
-  --fg: #1a1a1a;
-  --muted: #666666;
-  --bright: #000000;
-  --line: #d6d6d6;
-  --line-hover: #999999;
-}
 html[data-theme="everforest"] {
   --bg: #2d353b;
   --fg: #d3c6aa;
@@ -63,7 +54,6 @@ body {
   gap: 0.25rem 1.25rem;
   padding: 0.6rem 0;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.8rem;
 }
@@ -73,7 +63,6 @@ body {
   flex-wrap: wrap;
   gap: 0.25rem;
   margin: 0.4rem 0 0;
-  border-bottom: 1px solid var(--line);
 }
 .tab {
   appearance: none;
@@ -105,12 +94,8 @@ body {
 .kv a {
   color: var(--fg);
   text-decoration: none;
-  border-bottom: 1px solid var(--line);
 }
-.kv a:hover {
-  color: var(--bright);
-  border-bottom-color: var(--bright);
-}
+.kv a:hover { color: var(--bright); }
 .kv code {
   color: var(--fg);
   font-size: 0.85em;
@@ -127,7 +112,8 @@ body {
   border: 1px solid var(--line);
   scroll-margin-block: 1.5rem;
 }
-.card:hover, .card:focus-within { border-color: var(--line-hover); }
+.card:focus-within { border-color: var(--line-hover); }
+body:not(:has(.card:focus-within)) .card:hover { border-color: var(--line-hover); }
 .card h3 {
   position: absolute;
   top: 0;
@@ -139,7 +125,7 @@ body {
   font: 600 0.95rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 .card h3 a { color: var(--bright); text-decoration: none; }
-.card h3 a:hover { text-decoration: underline; }
+body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline; }
 .card h3 a:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 2px;

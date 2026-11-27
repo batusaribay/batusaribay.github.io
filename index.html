@@ -3,17 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Batu Saribay: contact, crypto, projects, agent guidelines, and README template.">
 <title>Batu Saribay</title>
 <link rel="stylesheet" href="style.css">
 <script>
 try {
   const stored = localStorage.getItem("theme");
-  if (["black", "white", "everforest", "solitude"].includes(stored)) {
+  if (["black", "everforest", "solitude"].includes(stored)) {
     document.documentElement.dataset.theme = stored;
-  } else if (matchMedia("(prefers-color-scheme: light)").matches) {
-    document.documentElement.dataset.theme = "white";
   }
 } catch (error) {}
 </script>
@@ -202,7 +200,7 @@ This project is licensed under the [MIT License](LICENSE).
   </section>
 </main>
 <script>
-const themes = ["black", "white", "everforest", "solitude"];
+const themes = ["black", "everforest", "solitude"];
 const root = document.documentElement;
 const themeName = document.getElementById("theme-name");
 let theme = themes.includes(root.dataset.theme) ? root.dataset.theme : "black";
