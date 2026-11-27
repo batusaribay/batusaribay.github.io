@@ -37,6 +37,10 @@ Examples
 
 Optional. Reads `~/.config/{name}/config.toml` if present. Flags override the file; defaults apply otherwise.
 
+```toml
+default content of config.toml
+```
+
 ## Install
 
 **Requirements:** Rust <rust-version>+ and `git`.

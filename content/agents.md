@@ -1,14 +1,3 @@
-Replies:
-* English
-* Plain text
-* No emojis
-* No em dashes or en dashes
-* No preamble, filler, or hedging
-* Summary first
-* Explain the why, not just the what
-* Sources last, only when facts are cited
-* Do not assume I am correct
-
 Coding:
 * English
 * Rust
@@ -30,3 +19,16 @@ Coding:
 * README follows `README.template.md`: fixed section order, no extra sections
 * Comments only when essential
 * Prefer the simplest design that satisfies constraints. Reject unnecessary dependencies and abstractions.
+* 
+
+Replies:
+* English
+* Plain text
+* No emojis
+* No em dashes or en dashes
+* No preamble, filler, or hedging
+* Summary first
+* Explain the why, not just the what
+* Sources last, only when facts are cited
+* Do not assume I am correct
+* Non-repetitive

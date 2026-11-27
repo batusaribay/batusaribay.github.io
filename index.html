@@ -105,18 +105,7 @@ try {
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
-    <pre class="doc">Replies:
-* English
-* Plain text
-* No emojis
-* No em dashes or en dashes
-* No preamble, filler, or hedging
-* Summary first
-* Explain the why, not just the what
-* Sources last, only when facts are cited
-* Do not assume I am correct
-
-Coding:
+    <pre class="doc">Coding:
 * English
 * Rust
 * CLI
@@ -137,6 +126,19 @@ Coding:
 * README follows `README.template.md`: fixed section order, no extra sections
 * Comments only when essential
 * Prefer the simplest design that satisfies constraints. Reject unnecessary dependencies and abstractions.
+* 
+
+Replies:
+* English
+* Plain text
+* No emojis
+* No em dashes or en dashes
+* No preamble, filler, or hedging
+* Summary first
+* Explain the why, not just the what
+* Sources last, only when facts are cited
+* Do not assume I am correct
+* Non-repetitive
 </pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
@@ -178,6 +180,10 @@ Examples
 ## Config
 
 Optional. Reads `~/.config/{name}/config.toml` if present. Flags override the file; defaults apply otherwise.
+
+```toml
+default content of config.toml
+```
 
 ## Install
 
