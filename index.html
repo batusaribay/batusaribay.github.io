@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Batu Saribay: projects, agent guidelines, and README template.">
+<title>Batu Saribay</title>
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  const stored = localStorage.getItem("theme");
+  if (["black", "white", "everforest", "solitude"].includes(stored)) {
+    document.documentElement.dataset.theme = stored;
+  } else if (matchMedia("(prefers-color-scheme: light)").matches) {
+    document.documentElement.dataset.theme = "white";
+  }
+} catch (error) {}
+</script>
+<noscript><style>.keys { display: none; }</style></noscript>
+</head>
+<body>
+<header>
+  <h1>Batu Saribay</h1>
+  <p class="contact"><a href="mailto:batusaribay@gmail.com">batusaribay@gmail.com</a></p>
+  <p class="contact">XMR <code>8B86A6HgMiaLDUqLGgJ1359i8nV54Rd3cWRE6ZNepsjY94vCimXUcVeVfX4h6drv446fGGoaFxaLhXXLYYxMuzNyCcRBpRW</code></p>
+</header>
+<main>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">projects</h2>
+    <div class="grid">
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/calc">calc</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/calc"><img src="https://raw.githubusercontent.com/batusaribay/calc/HEAD/preview.png" alt="calc preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI to evaluate arithmetic expressions</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/deepseek-chat">deepseek-chat</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/deepseek-chat"><img src="https://raw.githubusercontent.com/batusaribay/deepseek-chat/HEAD/preview.png" alt="deepseek-chat preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI to chat with DeepSeek</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/dictionary">dictionary</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/dictionary"><img src="https://raw.githubusercontent.com/batusaribay/dictionary/HEAD/preview.png" alt="dictionary preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI for offline dictionary lookups</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/email">email</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/email"><img src="https://raw.githubusercontent.com/batusaribay/email/HEAD/preview.png" alt="email preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI for email over IMAP and SMTP</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/music-player">music-player</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/music-player"><img src="https://raw.githubusercontent.com/batusaribay/music-player/HEAD/preview.png" alt="music-player preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI to search and play music from a local library or YouTube</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/news">news</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/news"><img src="https://raw.githubusercontent.com/batusaribay/news/HEAD/preview.png" alt="news preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI to read news articles</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/otw">otw</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/otw"><img src="https://raw.githubusercontent.com/batusaribay/otw/HEAD/preview.png" alt="otw preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI for OverTheWire games</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/saturn-art">saturn-art</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/saturn-art"><img src="https://raw.githubusercontent.com/batusaribay/saturn-art/HEAD/demo.gif" alt="saturn-art preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI to render ray-traced Saturn</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/web-search">web-search</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/web-search"><img src="https://raw.githubusercontent.com/batusaribay/web-search/HEAD/preview.png" alt="web-search preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI to search the web</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/batusaribay/wiki">wiki</a></h3>
+        <a class="preview" href="https://github.com/batusaribay/wiki"><img src="https://raw.githubusercontent.com/batusaribay/wiki/HEAD/preview.png" alt="wiki preview" loading="lazy" decoding="async"></a>
+        <p>A Rust CLI to read Wikipedia</p>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="agents-heading">
+    <h2 id="agents-heading">agent guidelines</h2>
+    <pre class="doc">Replies:
+* English
+* Plain text
+* No emojis
+* No em dashes or en dashes
+* No preamble, filler, or hedging
+* Summary first
+* Explain the why, not just the what
+* Sources last, only when facts are cited
+* Do not assume I am correct
+
+Coding:
+* English
+* Rust
+* CLI
+* Cross-platform: macOS, Linux, Windows
+* JSON supported
+* Git configured
+* MIT license
+* Config path: ~/.config/{name}/config.toml
+* Add script to the path
+* Running the program with no argument prints help
+* Projects path ~/Projects/
+* Scipts path ~/Work/
+* Color: terminal palette, ANSI attributes only. Help output: plain, no color, no attributes.
+* Best, Perfect, Secure, fast, minimal, compact, predictable, scriptable, automatable, composable, stable, non-interactive, generic, lightweight, universal, structured, reliable, precise, remote-friendly, reproducible
+* Descriptions: &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;
+* Must work piped, must exit with meaningful codes
+* Use the domain&#39;s standard vocabulary for deliverables
+* README follows `README.template.md`: fixed section order, no extra sections
+* Comments only when essential
+* Prefer the simplest design that satisfies constraints. Reject unnecessary dependencies and abstractions.
+</pre>
+  </section>
+  <section aria-labelledby="template-heading">
+    <h2 id="template-heading">readme template</h2>
+    <pre class="doc"># {name}
+
+&quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;.
+
+![{name} in a terminal](preview.png or maybe demo.gif)
+
+## Why this exists
+
+...
+
+## How it works
+
+...
+
+## Usage
+
+```text
+{name} [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  ...     ...
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+```
+
+```bash
+Examples
+```
+
+## Notes
+
+(write only about the essential things)
+
+## Config
+
+Optional. Reads `~/.config/{name}/config.toml` if present. Flags override the file; defaults apply otherwise.
+
+## Install
+
+**Requirements:** Rust &lt;rust-version&gt;+ and `git`.
+
+```bash
+cargo install --git https://github.com/&lt;username&gt;/&lt;repository-name&gt;.git --locked
+```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+</pre>
+  </section>
+</main>
+<p class="keys"><kbd>hjkl</kbd> move, <kbd>enter</kbd> open, <kbd>t</kbd> theme: <span id="theme-name">black</span></p>
+<script>
+const themes = ["black", "white", "everforest", "solitude"];
+const root = document.documentElement;
+const themeName = document.getElementById("theme-name");
+let theme = themes.includes(root.dataset.theme) ? root.dataset.theme : "black";
+
+const applyTheme = (name, persist) => {
+  theme = name;
+  root.dataset.theme = name;
+  themeName.textContent = name;
+  if (persist) {
+    try { localStorage.setItem("theme", name); } catch (error) {}
+  }
+};
+applyTheme(theme, false);
+
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const target = event.target;
+  if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
+  const cards = Array.from(document.querySelectorAll(".card"));
+  if (!cards.length) return;
+  const card = target instanceof Element ? target.closest(".card") : null;
+  let index = card ? cards.indexOf(card) : -1;
+  const columns = getComputedStyle(document.querySelector(".grid")).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+  const move = (delta) => {
+    index = index < 0 ? 0 : index + delta;
+    index = Math.max(0, Math.min(cards.length - 1, index));
+    cards[index].querySelector("a").focus({ preventScroll: true });
+    if (index < columns) {
+      window.scrollTo(0, 0);
+    } else {
+      cards[index].scrollIntoView({ block: "nearest" });
+    }
+  };
+  switch (event.key) {
+    case "t": applyTheme(themes[(themes.indexOf(theme) + 1) % themes.length], true); return;
+    case "T": applyTheme(themes[(themes.indexOf(theme) + themes.length - 1) % themes.length], true); return;
+    case "h": move(-1); break;
+    case "l": move(1); break;
+    case "j": move(columns); break;
+    case "k": move(-columns); break;
+    case "Escape": document.activeElement.blur(); return;
+    default: return;
+  }
+  event.preventDefault();
+});
+</script>
+</body>
+</html>

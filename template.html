@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Batu Saribay: projects, agent guidelines, and README template.">
+<title>Batu Saribay</title>
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  const stored = localStorage.getItem("theme");
+  if (["black", "white", "everforest", "solitude"].includes(stored)) {
+    document.documentElement.dataset.theme = stored;
+  } else if (matchMedia("(prefers-color-scheme: light)").matches) {
+    document.documentElement.dataset.theme = "white";
+  }
+} catch (error) {}
+</script>
+<noscript><style>.keys { display: none; }</style></noscript>
+</head>
+<body>
+<header>
+  <h1>Batu Saribay</h1>
+{{CONTACT}}
+</header>
+<main>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">projects</h2>
+    <div class="grid">
+{{PROJECTS}}
+    </div>
+  </section>
+  <section aria-labelledby="agents-heading">
+    <h2 id="agents-heading">agent guidelines</h2>
+    <pre class="doc">{{AGENTS}}</pre>
+  </section>
+  <section aria-labelledby="template-heading">
+    <h2 id="template-heading">readme template</h2>
+    <pre class="doc">{{README_TEMPLATE}}</pre>
+  </section>
+</main>
+<p class="keys"><kbd>hjkl</kbd> move, <kbd>enter</kbd> open, <kbd>t</kbd> theme: <span id="theme-name">black</span></p>
+<script>
+const themes = ["black", "white", "everforest", "solitude"];
+const root = document.documentElement;
+const themeName = document.getElementById("theme-name");
+let theme = themes.includes(root.dataset.theme) ? root.dataset.theme : "black";
+
+const applyTheme = (name, persist) => {
+  theme = name;
+  root.dataset.theme = name;
+  themeName.textContent = name;
+  if (persist) {
+    try { localStorage.setItem("theme", name); } catch (error) {}
+  }
+};
+applyTheme(theme, false);
+
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const target = event.target;
+  if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
+  const cards = Array.from(document.querySelectorAll(".card"));
+  if (!cards.length) return;
+  const card = target instanceof Element ? target.closest(".card") : null;
+  let index = card ? cards.indexOf(card) : -1;
+  const columns = getComputedStyle(document.querySelector(".grid")).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+  const move = (delta) => {
+    index = index < 0 ? 0 : index + delta;
+    index = Math.max(0, Math.min(cards.length - 1, index));
+    cards[index].querySelector("a").focus({ preventScroll: true });
+    if (index < columns) {
+      window.scrollTo(0, 0);
+    } else {
+      cards[index].scrollIntoView({ block: "nearest" });
+    }
+  };
+  switch (event.key) {
+    case "t": applyTheme(themes[(themes.indexOf(theme) + 1) % themes.length], true); return;
+    case "T": applyTheme(themes[(themes.indexOf(theme) + themes.length - 1) % themes.length], true); return;
+    case "h": move(-1); break;
+    case "l": move(1); break;
+    case "j": move(columns); break;
+    case "k": move(-columns); break;
+    case "Escape": document.activeElement.blur(); return;
+    default: return;
+  }
+  event.preventDefault();
+});
+</script>
+</body>
+</html>

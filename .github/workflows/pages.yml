@@ -26,11 +26,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Test
-        run: cargo test --release
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Fetch profile README
         run: >
@@ -39,7 +38,7 @@ jobs:
           https://raw.githubusercontent.com/batusaribay/batusaribay/HEAD/README.md
 
       - name: Generate site
-        run: cargo run --release -- --readme profile-readme.md --out _site
+        run: node build.mjs --readme profile-readme.md --out _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

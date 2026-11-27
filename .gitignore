@@ -1,3 +1,3 @@
-/target
-/_site
-/profile-readme.md
+_site/
+profile-readme.md
+node_modules/
