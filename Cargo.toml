@@ -1,0 +1,8 @@
+[package]
+name = "batusaribay-site"
+version = "0.1.0"
+edition = "2024"
+description = "A Rust CLI to generate the project site from a GitHub profile README"
+license = "MIT"
+
+[dependencies]
