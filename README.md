@@ -39,8 +39,8 @@ is kept in `localStorage`. A first visit follows `prefers-color-scheme`.
 About forty lines of inline JavaScript handle vim-style navigation: `h` `j`
 `k` `l` move between projects along the visible grid, `Enter` opens the
 focused project, `Escape` clears focus. The bar lists the keys and shows the
-up/down arrows for scrolling. Arrow left and right switch tabs when a tab has
-focus. Without JavaScript the page is a plain stack of categories.
+up/down arrows for scrolling. Left and right switch tabs at any time. Without
+JavaScript the page is a plain stack of categories.
 
 ## Usage
 
