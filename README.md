@@ -49,6 +49,12 @@ node build.mjs --readme ~/Projects/profile/README.md --out _site
 xdg-open _site/index.html
 ```
 
+Sync the two documents from Dropbox, rebuild, commit, and push:
+
+```bash
+scripts/sync-mds.sh
+```
+
 The committed `index.html` is the last local build; CI always rebuilds the
 deployed copy from the current profile README.
 
@@ -58,6 +64,8 @@ deployed copy from the current profile README.
 * Only rows pointing at `https://github.com/batusaribay/<name>` are accepted.
 * A new preview filename must be added to `PREVIEW` in `build.mjs`.
 * The docs live in `content/agents.md` and `content/readme-template.md`.
+  `scripts/sync-mds.sh` copies them from `~/Dropbox/Notes` (or the directory
+  passed as the first argument), rebuilds `index.html`, commits, and pushes.
 * Preview images keep their own colors: dark background, green `$` prompt,
   white and gray text. The site does not tint them.
 * The look is character based: monospace type, box-drawing panel borders with
