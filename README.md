@@ -17,9 +17,9 @@ contact details, and fills `template.html`. It also inlines `content/agents.md`
 and `content/readme-template.md`. The result is a plain `index.html` and
 `style.css`, with no framework and no runtime dependencies.
 
-The page is a tabbed terminal: five categories (contact, crypto, projects,
-guidelines, template), one visible at a time, with a keybind bar that stays at
-the top while scrolling. Tabs update the URL hash, so a category can be linked
+The page is a tabbed terminal: five categories (projects, agent guidelines,
+readme template, contact, crypto), one visible at a time, with a keybind bar
+that stays at the top while scrolling. Tabs update the URL hash, so a category can be linked
 directly. Without JavaScript the tabs hide and all categories stack.
 
 Previews are the images each repository keeps at the top of its README:

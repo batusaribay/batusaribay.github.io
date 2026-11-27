@@ -43,19 +43,13 @@ try {
   <span class="js-only"><kbd>t</kbd> theme: <span id="theme-name">black</span></span>
 </div>
 <div class="tabs" role="tablist" aria-label="Categories">
-  <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">contact</button>
-  <button class="tab" role="tab" id="tab-crypto" aria-controls="panel-crypto" aria-selected="false" tabindex="-1" data-tab="crypto">crypto</button>
   <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" tabindex="0" data-tab="projects">projects</button>
   <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
   <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
+  <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">contact</button>
+  <button class="tab" role="tab" id="tab-crypto" aria-controls="panel-crypto" aria-selected="false" tabindex="-1" data-tab="crypto">crypto</button>
 </div>
 <main>
-  <section class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-label="contact" hidden>
-{{CONTACT}}
-  </section>
-  <section class="panel" role="tabpanel" id="panel-crypto" aria-labelledby="tab-crypto" data-label="crypto" hidden>
-{{CRYPTO}}
-  </section>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects">
     <div class="grid">
 {{PROJECTS}}
@@ -66,6 +60,12 @@ try {
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
     <pre class="doc">{{README_TEMPLATE}}</pre>
+  </section>
+  <section class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-label="contact" hidden>
+{{CONTACT}}
+  </section>
+  <section class="panel" role="tabpanel" id="panel-crypto" aria-labelledby="tab-crypto" data-label="crypto" hidden>
+{{CRYPTO}}
   </section>
 </main>
 <script>
@@ -121,6 +121,9 @@ document.addEventListener("keydown", (event) => {
   if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
   if (event.key === "ArrowLeft") { event.preventDefault(); stepTab(-1); return; }
   if (event.key === "ArrowRight") { event.preventDefault(); stepTab(1); return; }
+  if (event.key === "t") { applyTheme(themes[(themes.indexOf(theme) + 1) % themes.length], true); return; }
+  if (event.key === "T") { applyTheme(themes[(themes.indexOf(theme) + themes.length - 1) % themes.length], true); return; }
+  if (event.key === "Escape") { document.activeElement.blur(); return; }
   const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
   const cards = panel ? Array.from(panel.querySelectorAll(".card")) : [];
   if (!cards.length) return;
@@ -138,13 +141,10 @@ document.addEventListener("keydown", (event) => {
     }
   };
   switch (event.key) {
-    case "t": applyTheme(themes[(themes.indexOf(theme) + 1) % themes.length], true); return;
-    case "T": applyTheme(themes[(themes.indexOf(theme) + themes.length - 1) % themes.length], true); return;
     case "h": move(-1); break;
     case "l": move(1); break;
     case "j": move(columns); break;
     case "k": move(-columns); break;
-    case "Escape": document.activeElement.blur(); return;
     default: return;
   }
   event.preventDefault();
