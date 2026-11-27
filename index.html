@@ -17,36 +17,47 @@ try {
   }
 } catch (error) {}
 </script>
-<noscript><style>.js-only { display: none; }</style></noscript>
+<noscript><style>
+.js-only { display: none; }
+.tabs { display: none; }
+.panel[hidden] { display: block; }
+.panel + .panel { margin-top: 2.5rem; }
+.panel::before {
+  content: attr(data-label);
+  display: block;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+</style></noscript>
 </head>
 <body>
+<h1 class="sr-only">Batu Saribay</h1>
 <div class="bar" role="note" aria-label="Keyboard shortcuts">
   <span class="js-only"><kbd>hjkl</kbd> move</span>
-  <span><kbd>up</kbd> <kbd>down</kbd> scroll</span>
+  <span><kbd>↑</kbd> <kbd>↓</kbd> scroll</span>
   <span class="js-only"><kbd>enter</kbd> open</span>
   <span class="js-only"><kbd>t</kbd> theme: <span id="theme-name">black</span></span>
 </div>
-<p class="cmd"><span class="prompt">$</span> whoami</p>
-<h1>Batu Saribay</h1>
-<p class="cmd"><span class="prompt">$</span> ls</p>
-<nav class="ls" aria-label="Categories">
-  <a href="#contact">contact</a>
-  <a href="#crypto">crypto</a>
-  <a href="#projects">projects</a>
-  <a href="#guidelines">guidelines</a>
-  <a href="#template">template</a>
-</nav>
+<div class="tabs" role="tablist" aria-label="Categories">
+  <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">contact</button>
+  <button class="tab" role="tab" id="tab-crypto" aria-controls="panel-crypto" aria-selected="false" tabindex="-1" data-tab="crypto">crypto</button>
+  <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" tabindex="0" data-tab="projects">projects</button>
+  <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">guidelines</button>
+  <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">template</button>
+</div>
 <main>
-  <section id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">contact</h2>
+  <section class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-label="contact" hidden>
     <p class="kv"><span class="key">email</span><a href="mailto:batusaribay@gmail.com">batusaribay@gmail.com</a></p>
   </section>
-  <section id="crypto" aria-labelledby="crypto-heading">
-    <h2 id="crypto-heading">crypto</h2>
+  <section class="panel" role="tabpanel" id="panel-crypto" aria-labelledby="tab-crypto" data-label="crypto" hidden>
     <p class="kv"><span class="key">XMR</span><code>8B86A6HgMiaLDUqLGgJ1359i8nV54Rd3cWRE6ZNepsjY94vCimXUcVeVfX4h6drv446fGGoaFxaLhXXLYYxMuzNyCcRBpRW</code></p>
   </section>
-  <section id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">projects</h2>
+  <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects">
     <div class="grid">
       <article class="card">
         <h3><a href="https://github.com/batusaribay/calc">calc</a></h3>
@@ -100,8 +111,7 @@ try {
       </article>
     </div>
   </section>
-  <section id="guidelines" aria-labelledby="guidelines-heading">
-    <h2 id="guidelines-heading">guidelines</h2>
+  <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="guidelines" hidden>
     <pre class="doc">Replies:
 * English
 * Plain text
@@ -136,8 +146,7 @@ Coding:
 * Prefer the simplest design that satisfies constraints. Reject unnecessary dependencies and abstractions.
 </pre>
   </section>
-  <section id="template" aria-labelledby="template-heading">
-    <h2 id="template-heading">template</h2>
+  <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="template" hidden>
     <pre class="doc"># {name}
 
 &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;.
@@ -207,11 +216,48 @@ const applyTheme = (name, persist) => {
 };
 applyTheme(theme, false);
 
+const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+const activate = (name, scroll) => {
+  const tab = tabs.find((item) => item.dataset.tab === name) ?? tabs.find((item) => item.dataset.tab === "projects");
+  for (const item of tabs) {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", selected);
+    item.tabIndex = selected ? 0 : -1;
+  }
+  for (const panel of panels) {
+    panel.hidden = panel.id !== `panel-${tab.dataset.tab}`;
+  }
+  if (scroll) window.scrollTo(0, 0);
+  try { history.replaceState(null, "", `#${tab.dataset.tab}`); } catch (error) {}
+};
+
+for (const tab of tabs) {
+  tab.addEventListener("click", () => activate(tab.dataset.tab, true));
+  tab.addEventListener("keydown", (event) => {
+    const index = tabs.indexOf(tab);
+    let next = null;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    tabs[next].focus();
+    activate(tabs[next].dataset.tab, true);
+  });
+}
+
+const initial = location.hash.slice(1);
+activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "projects", false);
+
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   const target = event.target;
   if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
-  const cards = Array.from(document.querySelectorAll(".card"));
+  const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
+  const cards = panel ? Array.from(panel.querySelectorAll(".card")) : [];
   if (!cards.length) return;
   const card = target instanceof Element ? target.closest(".card") : null;
   let index = card ? cards.indexOf(card) : -1;

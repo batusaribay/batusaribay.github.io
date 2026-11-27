@@ -17,9 +17,10 @@ contact details, and fills `template.html`. It also inlines `content/agents.md`
 and `content/readme-template.md`. The result is a plain `index.html` and
 `style.css`, with no framework and no runtime dependencies.
 
-The page is laid out as a terminal with a prompt, five categories (contact,
-crypto, projects, guidelines, template), and a keybind bar that stays at the
-top while scrolling.
+The page is a tabbed terminal: five categories (contact, crypto, projects,
+guidelines, template), one visible at a time, with a keybind bar that stays at
+the top while scrolling. Tabs update the URL hash, so a category can be linked
+directly. Without JavaScript the tabs hide and all categories stack.
 
 Previews are the images each repository keeps at the top of its README:
 `preview.png` by default, `demo.gif` for `saturn-art`. They are loaded from
@@ -37,9 +38,9 @@ is kept in `localStorage`. A first visit follows `prefers-color-scheme`.
 
 About forty lines of inline JavaScript handle vim-style navigation: `h` `j`
 `k` `l` move between projects along the visible grid, `Enter` opens the
-focused project, `Escape` clears focus. The bar lists the keys and reminds you
-that the arrow keys scroll normally. Without JavaScript the page is a plain
-list of links.
+focused project, `Escape` clears focus. The bar lists the keys and shows the
+up/down arrows for scrolling. Arrow left and right switch tabs when a tab has
+focus. Without JavaScript the page is a plain stack of categories.
 
 ## Usage
 
