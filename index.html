@@ -105,7 +105,7 @@ try {
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
-    <pre class="doc">Coding:
+    <pre class="doc" tabindex="0">Coding:
 * English
 * Rust
 * CLI
@@ -142,7 +142,7 @@ Replies:
 </pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
-    <pre class="doc"># {name}
+    <pre class="doc" tabindex="0"># {name}
 
 &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;.
 
@@ -258,6 +258,14 @@ document.addEventListener("keydown", (event) => {
   if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
   if (event.key === "ArrowLeft") { event.preventDefault(); stepTab(-1); return; }
   if (event.key === "ArrowRight") { event.preventDefault(); stepTab(1); return; }
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    const doc = document.querySelector('[role="tabpanel"]:not([hidden]) .doc');
+    if (doc) {
+      event.preventDefault();
+      doc.scrollBy({ top: event.key === "ArrowDown" ? 48 : -48 });
+      return;
+    }
+  }
   if (event.key === "t") { applyTheme(themes[(themes.indexOf(theme) + 1) % themes.length], true); return; }
   if (event.key === "T") { applyTheme(themes[(themes.indexOf(theme) + themes.length - 1) % themes.length], true); return; }
   if (event.key === "Escape") { document.activeElement.blur(); return; }

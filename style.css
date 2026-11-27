@@ -150,13 +150,18 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
 .doc {
   margin: 0;
   padding: 1rem 1.1rem;
-  max-height: 32rem;
+  max-height: calc(100vh - 12rem);
+  max-height: calc(100dvh - 12rem);
   overflow: auto;
   border: 1px solid var(--line);
   color: var(--muted);
   font: 0.82rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.doc:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: -1px;
 }
 ::selection { background: var(--fg); color: var(--bg); }
 @media (max-width: 34rem) {
