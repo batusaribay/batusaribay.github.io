@@ -274,6 +274,7 @@ body {
   color: var(--fg);
   overflow: auto;
 }
+.overlay:focus { outline: none; }
 .overlay::backdrop { background: rgba(0, 0, 0, 0.65); }
 .overlay-body { padding: 1rem 1.1rem; }
 .overlay-head {
