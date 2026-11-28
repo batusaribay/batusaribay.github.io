@@ -12,7 +12,7 @@ Coding:
 * Projects path ~/Projects/
 * Scipts path ~/Work/scripts/
 * Color: terminal palette, ANSI attributes only. Help output: plain, no color, no attributes.
-* Perfect, secure, privacy-focused, fast, minimal, compact, predictable, scriptable, automatable, composable, stable, non-interactive, generic, lightweight, universal, structured, reliable, precise, remote-friendly, reproducible
+* Perfect, secure, privacy-focused, fast, minimal, compact, predictable, scriptable, automatable, composable, stable, non-interactive, generic, lightweight, universal, structured, reliable, precise, remote-friendly, reproducible, agent-friendly, keyboard-focused
 * Descriptions: "A Rust CLI for <purpose>" or "A Rust CLI to <action>"
 * Must work piped, must exit with meaningful codes
 * Use the domain's standard vocabulary for deliverables

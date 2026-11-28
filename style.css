@@ -81,8 +81,7 @@ body {
   color: var(--bg);
 }
 .tab:focus-visible,
-.control:focus-visible,
-.theme-select:focus-visible {
+.control:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: -1px;
 }
@@ -92,8 +91,7 @@ body {
   align-items: center;
   gap: 0.35rem;
 }
-.control,
-.theme-select {
+.control {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--fg);
@@ -106,32 +104,81 @@ body {
   padding: 0.35rem 0;
   text-align: center;
 }
-.control:hover,
-.theme-select:hover {
+.control:hover {
   color: var(--bright);
   border-color: var(--line-hover);
 }
-.theme-select {
-  appearance: none;
+.theme-picker { position: relative; flex: 0 0 auto; }
+.theme-picker > summary { list-style: none; }
+.theme-picker > summary::-webkit-details-marker { display: none; }
+.theme-current {
+  min-width: 6.5rem;
   padding: 0.35rem 0.55rem;
-  max-width: 9rem;
+  text-align: left;
 }
-.panel { padding-top: 1.5rem; }
-.filter-row { margin-bottom: 1.25rem; }
-.filter-input {
-  width: 100%;
-  max-width: 28rem;
-  padding: 0.5rem 0.65rem;
+.theme-current::after {
+  content: " v";
+  color: var(--muted);
+}
+.theme-options {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 9rem;
+  background: var(--bg);
   border: 1px solid var(--line);
+}
+.theme-options button {
+  padding: 0.5rem 0.7rem;
+  border: 0;
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.theme-options button:hover,
+.theme-options button:focus-visible {
+  background: var(--fg);
+  color: var(--bg);
+  outline: none;
+}
+.theme-options button[data-active] {
+  background: var(--line);
+  color: var(--bright);
+}
+.panel { padding-top: 1.5rem; }
+.filter-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+.filter-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.filter-input {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 18rem;
+  padding: 0.2rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.95rem;
 }
 .filter-input::placeholder { color: var(--muted); }
 .filter-input:focus {
-  outline: 1px solid var(--fg);
-  outline-offset: -1px;
+  outline: none;
+  border-bottom-color: var(--fg);
 }
 .filter-empty {
   margin: 0;
@@ -306,9 +353,17 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
     min-height: 2.75rem;
     padding: 0.4rem 0;
   }
-  .theme-select {
+  .theme-current {
     min-height: 2.75rem;
-    max-width: 9rem;
+    min-width: 7.5rem;
+    padding: 0.4rem 0.55rem;
+    font-size: 1rem;
+  }
+  .theme-options {
+    min-width: 10rem;
+  }
+  .theme-options button {
+    min-height: 2.75rem;
     font-size: 1rem;
   }
   .kv { grid-template-columns: 7rem 1fr; gap: 0.75rem; }
@@ -316,5 +371,5 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
     width: calc(100vw - 1rem);
     max-height: calc(100dvh - 1rem);
   }
-  .filter-input { max-width: none; }
+  .filter-input { max-width: none; font-size: 1rem; }
 }

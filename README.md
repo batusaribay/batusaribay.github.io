@@ -33,11 +33,11 @@ on demand, and daily at 06:30 UTC. The build needs network access for the
 `Cargo.toml` descriptions.
 
 The page has three themes: black, everforest, and solitude. Black is the
-default. `t` cycles forward, `T` cycles back, the selector in the top bar sets
-one directly, and the choice is stored in `localStorage`.
+default. `t` cycles forward, `T` cycles back, the theme picker in the top bar
+sets one directly, and the choice is stored in `localStorage`.
 
 The top bar holds the tabs, a `?` button for the key map, a `:` button for the
-command palette, and the theme selector. On projects, `/` focuses the filter.
+command palette, and the theme picker. On projects, `/` focuses the filter.
 `h` `j` `k` `l` move between projects, `Enter` opens the focused project, `O`
 opens it in a new tab, `y` copies its link, `g` and `G` go to the first and
 last, `d` and `u` move half a page, `1` to `6` jump to a tab, and `H`/`L` or
@@ -49,7 +49,7 @@ The command palette accepts `:theme everforest`, `:filter rust`,
 `:open calc`, `:help`, and `:q`.
 
 On mobile the tabs scroll horizontally, the `?`, `:`, and theme controls are
-available as buttons and a selector, and the project filter is a normal input.
+available as buttons and a menu, and the project filter is a normal input.
 Without JavaScript the page is a plain stack of categories.
 
 ## Usage

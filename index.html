@@ -47,18 +47,21 @@ try {
   <div class="controls">
     <button type="button" class="control" id="help-button" title="Keys (?)" aria-label="Show keys">?</button>
     <button type="button" class="control" id="command-button" title="Command (:)" aria-label="Command palette">:</button>
-    <select class="theme-select" id="theme-select" aria-label="Theme">
-      <option value="black">black</option>
-      <option value="everforest">everforest</option>
-      <option value="solitude">solitude</option>
-    </select>
+    <details class="theme-picker" id="theme-picker">
+      <summary class="control theme-current" id="theme-current">black</summary>
+      <div class="theme-options">
+        <button type="button" data-theme-option="black">black</button>
+        <button type="button" data-theme-option="everforest">everforest</button>
+        <button type="button" data-theme-option="solitude">solitude</button>
+      </div>
+    </details>
   </div>
 </div>
 <main>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects">
     <div class="filter-row">
-      <label class="sr-only" for="project-filter">Filter projects</label>
-      <input class="filter-input" id="project-filter" type="search" placeholder="filter projects" autocomplete="off" spellcheck="false">
+      <label class="filter-label" for="project-filter">filter</label>
+      <input class="filter-input" id="project-filter" type="search" placeholder="projects" autocomplete="off" spellcheck="false">
     </div>
     <div class="grid">
       <article class="card" data-name="calc">
@@ -129,7 +132,7 @@ try {
 * Projects path ~/Projects/
 * Scipts path ~/Work/scripts/
 * Color: terminal palette, ANSI attributes only. Help output: plain, no color, no attributes.
-* Perfect, secure, privacy-focused, fast, minimal, compact, predictable, scriptable, automatable, composable, stable, non-interactive, generic, lightweight, universal, structured, reliable, precise, remote-friendly, reproducible
+* Perfect, secure, privacy-focused, fast, minimal, compact, predictable, scriptable, automatable, composable, stable, non-interactive, generic, lightweight, universal, structured, reliable, precise, remote-friendly, reproducible, agent-friendly, keyboard-focused
 * Descriptions: &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;
 * Must work piped, must exit with meaningful codes
 * Use the domain&#39;s standard vocabulary for deliverables
@@ -272,21 +275,45 @@ commands
 <script>
 const themes = ["black", "everforest", "solitude"];
 const root = document.documentElement;
-const themeSelect = document.getElementById("theme-select");
+const themePicker = document.getElementById("theme-picker");
+const themeCurrent = document.getElementById("theme-current");
+const themeOptions = Array.from(document.querySelectorAll("[data-theme-option]"));
 let theme = themes.includes(root.dataset.theme) ? root.dataset.theme : "black";
 
 const applyTheme = (name, persist) => {
   if (!themes.includes(name)) return false;
   theme = name;
   root.dataset.theme = name;
-  themeSelect.value = name;
+  themeCurrent.textContent = name;
+  for (const option of themeOptions) {
+    option.toggleAttribute("data-active", option.dataset.themeOption === name);
+  }
   if (persist) {
     try { localStorage.setItem("theme", name); } catch (error) {}
   }
   return true;
 };
-themeSelect.addEventListener("change", () => applyTheme(themeSelect.value, true));
 applyTheme(theme, false);
+
+for (const option of themeOptions) {
+  option.addEventListener("click", () => {
+    applyTheme(option.dataset.themeOption, true);
+    themePicker.open = false;
+    themeCurrent.focus();
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (themePicker.open && !themePicker.contains(event.target)) themePicker.open = false;
+});
+
+themePicker.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && themePicker.open) {
+    event.preventDefault();
+    themePicker.open = false;
+    themeCurrent.focus();
+  }
+});
 
 const cycleTheme = (delta) => {
   const next = (themes.indexOf(theme) + delta + themes.length) % themes.length;
