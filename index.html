@@ -230,6 +230,7 @@ This project is licensed under the [MIT License](LICENSE).
     <p class="kv"><span class="key">email</span><a href="mailto:batusaribay@gmail.com">batusaribay@gmail.com</a></p>
   </section>
   <section class="panel" role="tabpanel" id="panel-socials" aria-labelledby="tab-socials" data-label="socials" hidden>
+    <p class="kv"><span class="key">GitHub</span><a href="https://github.com/batusaribay" target="_blank" rel="noreferrer">github.com/batusaribay</a></p>
     <p class="kv"><span class="key">Hack The Box</span><a href="https://app.hackthebox.com/users/2163551" target="_blank" rel="noreferrer">app.hackthebox.com/users/2163551</a></p>
     <p class="kv"><span class="key">TryHackMe</span><a href="https://tryhackme.com/p/batusaribay" target="_blank" rel="noreferrer">tryhackme.com/p/batusaribay</a></p>
     <p class="kv"><span class="key">CyLab Academy</span><a href="https://learn.cylabacademy.org/users/batusaribay" target="_blank" rel="noreferrer">learn.cylabacademy.org/users/batusaribay</a></p>
@@ -405,6 +406,7 @@ const closeFilter = () => {
   }
 };
 
+filterToggle.addEventListener("pointerdown", (event) => event.preventDefault());
 filterToggle.addEventListener("click", () => {
   if (searchBox.hidden) {
     openFilter();
@@ -428,9 +430,7 @@ filterInput.addEventListener("keydown", (event) => {
     event.stopPropagation();
   } else if (event.key === "Enter") {
     event.preventDefault();
-    const card = allCards.find((item) => !item.hidden);
-    const link = card?.querySelector("a");
-    if (link) window.location.href = link.href;
+    filterInput.blur();
   }
 });
 
@@ -672,6 +672,14 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (key === "Escape") {
+    if (!searchBox.hidden) {
+      filterInput.value = "";
+      applyFilter();
+      searchBox.hidden = true;
+      filterToggle.setAttribute("aria-expanded", "false");
+      filterInput.blur();
+      return;
+    }
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     return;
   }

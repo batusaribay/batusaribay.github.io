@@ -150,27 +150,29 @@ body {
 .panel { padding-top: 1.5rem; }
 .search-box {
   display: flex;
-  flex: 0 1 16rem;
+  flex: 0 1 18rem;
   align-items: center;
   gap: 0.45rem;
+  height: 2rem;
   min-width: 0;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
 }
+.search-box:focus-within { border-color: var(--fg); }
 .search-prompt { color: var(--muted); }
 .search-input {
   flex: 1 1 auto;
   width: auto;
-  padding: 0.2rem 0;
+  min-width: 0;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--fg);
   font: inherit;
   font-size: 0.95rem;
 }
-.search-input:focus {
-  outline: none;
-  border-bottom-color: var(--fg);
-}
+.search-input:focus { outline: none; }
 .filter-empty {
   margin: 0;
   color: var(--muted);
@@ -344,6 +346,8 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
   .search-box {
     flex: 1 1 100%;
     order: 0;
+    height: 2.75rem;
+    padding: 0 0.65rem;
   }
   .search-input { font-size: 1rem; }
   .theme-options {

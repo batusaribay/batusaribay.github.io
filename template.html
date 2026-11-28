@@ -265,6 +265,7 @@ const closeFilter = () => {
   }
 };
 
+filterToggle.addEventListener("pointerdown", (event) => event.preventDefault());
 filterToggle.addEventListener("click", () => {
   if (searchBox.hidden) {
     openFilter();
@@ -288,9 +289,7 @@ filterInput.addEventListener("keydown", (event) => {
     event.stopPropagation();
   } else if (event.key === "Enter") {
     event.preventDefault();
-    const card = allCards.find((item) => !item.hidden);
-    const link = card?.querySelector("a");
-    if (link) window.location.href = link.href;
+    filterInput.blur();
   }
 });
 
@@ -532,6 +531,14 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (key === "Escape") {
+    if (!searchBox.hidden) {
+      filterInput.value = "";
+      applyFilter();
+      searchBox.hidden = true;
+      filterToggle.setAttribute("aria-expanded", "false");
+      filterInput.blur();
+      return;
+    }
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     return;
   }
