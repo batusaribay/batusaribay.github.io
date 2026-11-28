@@ -213,8 +213,8 @@ body {
   border: 1px solid var(--line);
   scroll-margin-block: 1.5rem;
 }
-.card:focus-within { border-color: var(--bright); }
-body:not(:has(.card:focus-within)) .card:hover { border-color: var(--line-hover); }
+.card:hover,
+.card:focus-within { border-color: var(--line-hover); }
 .card h3 {
   position: absolute;
   top: 0;
@@ -227,7 +227,9 @@ body:not(:has(.card:focus-within)) .card:hover { border-color: var(--line-hover)
 }
 .card h3 a { color: var(--bright); text-decoration: none; }
 .card h3 a:focus { outline: none; }
-body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline; }
+.card .preview:focus { outline: none; }
+.card:hover h3 a,
+.card:focus-within h3 a { text-decoration: underline; }
 .preview {
   display: block;
   border-bottom: 1px solid var(--line);
