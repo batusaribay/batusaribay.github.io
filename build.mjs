@@ -17,6 +17,11 @@ const HEADER = "| Name | Description |";
 const NAME = /^[A-Za-z0-9_.-]+$/;
 const PREVIEW = { "saturn-art": "demo.gif" };
 const DEFAULT_PREVIEW = "preview.png";
+const SOCIALS = [
+  { name: "Hack The Box", url: "https://app.hackthebox.com/users/2163551" },
+  { name: "TryHackMe", url: "https://tryhackme.com/p/batusaribay" },
+  { name: "CyLab Academy", url: "https://learn.cylabacademy.org/users/batusaribay" },
+];
 
 const USAGE = `Usage: node build.mjs --readme <PATH> [--out <DIR>]
 
@@ -165,6 +170,13 @@ function crypto(text) {
   return `    <p class="kv"><span class="key">XMR</span>${value}</p>`;
 }
 
+function socials() {
+  return SOCIALS.map(({ name, url }) => {
+    const label = url.replace(/^https?:\/\//, "");
+    return `    <p class="kv"><span class="key">${escape(name)}</span><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(label)}</a></p>`;
+  }).join("\n");
+}
+
 function card(project) {
   const url = `https://github.com/${USER}/${project.name}`;
   const file = PREVIEW[project.name] ?? DEFAULT_PREVIEW;
@@ -200,6 +212,7 @@ function main() {
   );
   document = replaceAll(document, "{{CONTACT}}", contact(readme));
   document = replaceAll(document, "{{CRYPTO}}", crypto(readme));
+  document = replaceAll(document, "{{SOCIALS}}", socials());
   document = replaceAll(document, "{{AGENTS}}", escape(agents));
   document = replaceAll(document, "{{README_TEMPLATE}}", escape(readmeTemplate));
 

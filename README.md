@@ -16,9 +16,9 @@ contact details, and fills `template.html`. It also inlines `content/agents.md`
 and `content/readme-template.md`. The result is a plain `index.html` and
 `style.css`, with no framework and no runtime dependencies.
 
-The page is a tabbed terminal: five categories (projects, agent guidelines,
-readme template, contact, crypto), one visible at a time, with a keybind bar
-that stays at the top while scrolling. Tabs update the URL hash, so a category can be linked
+The page is a tabbed terminal: six categories (projects, agent guidelines,
+readme template, contact, socials, crypto), one visible at a time, with a
+keybind bar that stays at the top while scrolling. Tabs update the URL hash, so a category can be linked
 directly. Without JavaScript the tabs hide and all categories stack.
 
 Previews are the images each repository keeps at the top of its README:
@@ -64,6 +64,7 @@ deployed copy from the current profile README.
 * Only rows pointing at `https://github.com/batusaribay/<name>` are accepted.
 * A new preview filename must be added to `PREVIEW` in `build.mjs`.
 * The docs live in `content/agents.md` and `content/readme-template.md`.
+* Social links live in `SOCIALS` in `build.mjs`.
   `scripts/sync-mds.sh` copies them from `~/Dropbox/Notes` (or the directory
   passed as the first argument), rebuilds `index.html`, commits, and pushes.
 * Preview images keep their own colors: dark background, green `$` prompt,

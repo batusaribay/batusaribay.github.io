@@ -86,7 +86,7 @@ body {
 .panel { padding-top: 1.5rem; }
 .kv {
   display: grid;
-  grid-template-columns: 6rem 1fr;
+  grid-template-columns: 9rem 1fr;
   gap: 1rem;
   margin: 0;
 }
@@ -167,5 +167,5 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
 @media (max-width: 34rem) {
   body { padding: 0 1rem 2rem; }
   .grid { gap: 1.6rem 1rem; }
-  .kv { grid-template-columns: 4rem 1fr; gap: 0.75rem; }
+  .kv { grid-template-columns: 7rem 1fr; gap: 0.75rem; }
 }
