@@ -162,7 +162,7 @@ function card(project) {
   const file = PREVIEW[project.name] ?? DEFAULT_PREVIEW;
   const image = `https://raw.githubusercontent.com/${USER}/${project.name}/HEAD/${file}`;
   const name = escape(project.name);
-  return `      <article class="card">
+  return `      <article class="card" data-name="${name}">
         <h3><a href="${url}">${name}</a></h3>
         <a class="preview" href="${url}"><img src="${image}" alt="${name} preview" loading="lazy" decoding="async"></a>
         <p>${escape(project.description)}</p>

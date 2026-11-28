@@ -18,8 +18,8 @@ without a server or a framework.
 no framework and no runtime dependencies.
 
 The page is a tabbed terminal: six categories (projects, agent guidelines,
-readme template, contact, socials, crypto), one visible at a time, with a
-keybind bar that stays at the top while scrolling. Tabs update the URL hash, so
+readme template, contact, socials, crypto), one visible at a time, with a top
+bar that stays at the top while scrolling. Tabs update the URL hash, so
 a category can be linked directly. Without JavaScript the tabs hide and all
 categories stack.
 
@@ -33,15 +33,24 @@ on demand, and daily at 06:30 UTC. The build needs network access for the
 `Cargo.toml` descriptions.
 
 The page has three themes: black, everforest, and solitude. Black is the
-default. `t` cycles forward, `T` cycles back, and the choice is stored in
-`localStorage`.
+default. `t` cycles forward, `T` cycles back, the selector in the top bar sets
+one directly, and the choice is stored in `localStorage`.
 
-About forty lines of inline JavaScript handle vim-style navigation: `h` `j`
-`k` `l` move between projects along the visible grid, `Enter` opens the
-focused project, `Escape` clears focus. The bar lists the keys and shows the
-up/down arrows for scrolling. On the guidelines and template tabs the arrows
-scroll the document box instead of the page. Left and right switch tabs at any
-time. Without JavaScript the page is a plain stack of categories.
+The top bar holds the tabs, a `?` button for the key map, a `:` button for the
+command palette, and the theme selector. On projects, `/` focuses the filter.
+`h` `j` `k` `l` move between projects, `Enter` opens the focused project, `O`
+opens it in a new tab, `y` copies its link, `g` and `G` go to the first and
+last, `d` and `u` move half a page, `1` to `6` jump to a tab, and `H`/`L` or
+the left and right arrows switch tabs. On the guidelines and template tabs,
+`j`, `k`, and the arrows scroll the document box. `?` shows all keys at any
+time.
+
+The command palette accepts `:theme everforest`, `:filter rust`,
+`:open calc`, `:help`, and `:q`.
+
+On mobile the tabs scroll horizontally, the `?`, `:`, and theme controls are
+available as buttons and a selector, and the project filter is a normal input.
+Without JavaScript the page is a plain stack of categories.
 
 ## Usage
 

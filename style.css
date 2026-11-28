@@ -45,29 +45,30 @@ body {
   white-space: nowrap;
   border: 0;
 }
-.bar {
+.topbar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  padding: 0.6rem 0;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
   background: var(--bg);
-  color: var(--muted);
-  font-size: 0.8rem;
 }
-.bar kbd { font: inherit; color: var(--fg); }
 .tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1 1 auto;
   gap: 0.25rem;
-  margin: 0.4rem 0 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
 }
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
+  flex: 0 0 auto;
   appearance: none;
   margin: 0;
-  padding: 0.5rem 0.9rem;
+  padding: 0.45rem 0.8rem;
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -79,11 +80,63 @@ body {
   background: var(--fg);
   color: var(--bg);
 }
-.tab:focus-visible {
+.tab:focus-visible,
+.control:focus-visible,
+.theme-select:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: -1px;
 }
+.controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+}
+.control,
+.theme-select {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.control {
+  min-width: 2rem;
+  padding: 0.35rem 0;
+  text-align: center;
+}
+.control:hover,
+.theme-select:hover {
+  color: var(--bright);
+  border-color: var(--line-hover);
+}
+.theme-select {
+  appearance: none;
+  padding: 0.35rem 0.55rem;
+  max-width: 9rem;
+}
 .panel { padding-top: 1.5rem; }
+.filter-row { margin-bottom: 1.25rem; }
+.filter-input {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
+.filter-input::placeholder { color: var(--muted); }
+.filter-input:focus {
+  outline: 1px solid var(--fg);
+  outline-offset: -1px;
+}
+.filter-empty {
+  margin: 0;
+  color: var(--muted);
+}
 .kv {
   display: grid;
   grid-template-columns: 9rem 1fr;
@@ -163,9 +216,105 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
   outline: 1px solid var(--fg);
   outline-offset: -1px;
 }
+.overlay {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: auto;
+}
+.overlay::backdrop { background: rgba(0, 0, 0, 0.65); }
+.overlay-body { padding: 1rem 1.1rem; }
+.overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.overlay-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--bright);
+  font: 600 1rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+.help {
+  margin: 0;
+  color: var(--muted);
+  font: 0.82rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  white-space: pre-wrap;
+}
+.command-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.command-line .prompt { color: var(--fg); }
+.command-line input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bright);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+.feedback {
+  min-height: 1.4em;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+.command-hint {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 0.35rem 0.7rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.85rem;
+}
 ::selection { background: var(--fg); color: var(--bg); }
 @media (max-width: 34rem) {
   body { padding: 0 1rem 2rem; }
-  .grid { gap: 1.6rem 1rem; }
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.4rem 0;
+  }
+  .tabs { flex: 1 1 100%; order: 1; }
+  .controls {
+    order: 2;
+    margin-left: auto;
+  }
+  .tab { padding: 0.5rem 0.6rem; }
+  .control {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0;
+  }
+  .theme-select {
+    min-height: 2.75rem;
+    max-width: 9rem;
+    font-size: 1rem;
+  }
   .kv { grid-template-columns: 7rem 1fr; gap: 0.75rem; }
+  .overlay {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+  .filter-input { max-width: none; }
 }
