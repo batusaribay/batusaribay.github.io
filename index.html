@@ -146,8 +146,7 @@ Defaults:
 * Installable binary or script on PATH
 * Projects in `~/Projects/`, reusable scripts in `~/Work/scripts/`
 * No arguments prints help for command-driven tools
-* Data commands work piped; audio, TUI, and daemon commands may own the
-  terminal
+* Data commands work piped
 * Stdout for data, stderr for diagnostics
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
 * Color: terminal palette, ANSI attributes only, auto/always/never; help is
@@ -231,7 +230,6 @@ This project is licensed under the [MIT License](LICENSE).
   <div class="overlay-body">
     <div class="overlay-head">
       <h2 id="help-title">keys</h2>
-      <button type="button" class="control close" data-close="help-dialog" aria-label="Close">x</button>
     </div>
     <pre class="help">navigation
   j k        move between projects
@@ -265,7 +263,6 @@ commands
   <form class="overlay-body" id="command-form">
     <div class="overlay-head">
       <h2 id="command-title">command</h2>
-      <button type="button" class="control close" data-close="command-dialog" aria-label="Close">x</button>
     </div>
     <label class="sr-only" for="command-input">Command</label>
     <div class="command-line">
@@ -280,7 +277,6 @@ commands
   <div class="overlay-body">
     <div class="overlay-head">
       <h2 id="search-title">search</h2>
-      <button type="button" class="control close" data-close="search-dialog" aria-label="Close">x</button>
     </div>
     <label class="sr-only" for="search-input">Search projects</label>
     <div class="command-line">
@@ -525,13 +521,6 @@ const openCommand = () => {
 
 document.getElementById("help-button").addEventListener("click", openHelp);
 document.getElementById("command-button").addEventListener("click", openCommand);
-
-for (const button of document.querySelectorAll("[data-close]")) {
-  button.addEventListener("click", () => {
-    const dialog = document.getElementById(button.dataset.close);
-    if (dialog) closeDialog(dialog);
-  });
-}
 
 for (const dialog of [helpDialog, commandDialog, searchDialog]) {
   dialog.addEventListener("click", (event) => {

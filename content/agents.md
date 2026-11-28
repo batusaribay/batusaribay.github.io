@@ -20,8 +20,7 @@ Defaults:
 * Installable binary or script on PATH
 * Projects in `~/Projects/`, reusable scripts in `~/Work/scripts/`
 * No arguments prints help for command-driven tools
-* Data commands work piped; audio, TUI, and daemon commands may own the
-  terminal
+* Data commands work piped
 * Stdout for data, stderr for diagnostics
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
 * Color: terminal palette, ANSI attributes only, auto/always/never; help is
