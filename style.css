@@ -164,6 +164,7 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.section-label:first-child { margin-top: 0; }
 .search-results {
   display: grid;
   gap: 0.05rem;
