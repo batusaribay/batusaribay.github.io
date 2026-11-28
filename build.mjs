@@ -130,7 +130,7 @@ async function cargoDescription(name) {
   return description;
 }
 
-function contact(profile) {
+function info(profile) {
   const email = profile.email?.trim() ?? "";
   const value = email
     ? `<a href="mailto:${escape(email)}">${escape(email)}</a>`
@@ -195,7 +195,7 @@ async function main() {
     "{{PROJECTS}}",
     projects.map(card).join("\n"),
   );
-  document = replaceAll(document, "{{CONTACT}}", contact(profile));
+  document = replaceAll(document, "{{INFO}}", info(profile));
   document = replaceAll(document, "{{CRYPTO}}", crypto(profile));
   document = replaceAll(document, "{{SOCIALS}}", socials(profile));
   document = replaceAll(document, "{{AGENTS}}", escape(agents));

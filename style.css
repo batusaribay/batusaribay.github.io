@@ -152,6 +152,18 @@ body {
   color: var(--bright);
 }
 .panel { padding-top: 1.5rem; }
+.goal {
+  max-width: 68ch;
+  margin: 0 0 1.1rem;
+}
+.section-label {
+  margin: 1.9rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .search-results {
   display: grid;
   gap: 0.05rem;

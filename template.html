@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Batu Saribay: projects, contact, agent guidelines, and README template.">
+<meta name="description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
 <title>Batu Saribay</title>
 <link rel="stylesheet" href="style.css">
 <script>
@@ -36,8 +36,8 @@ try {
 <h1 class="sr-only">Batu Saribay</h1>
 <div class="topbar">
   <div class="tabs" role="tablist" aria-label="Categories">
-    <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" tabindex="0" data-tab="projects">projects</button>
-    <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">contact</button>
+    <button class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
+    <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
     <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
     <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
   </div>
@@ -69,15 +69,18 @@ try {
   </div>
 </div>
 <main>
-  <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects">
+  <section class="panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" data-label="info">
+    <p class="goal">I build terminal versions of the software and websites I use, for me and for anyone who prefers the keyboard. A command is less friction than a page: no layout, no loading, no mouse. The same interface works for agents too. Anything reachable from the prompt can be scripted, so an agent can do what I do without a browser or a bespoke integration.</p>
+    <p class="goal">Two goals, one interface: software that stays out of the way for the person at the keyboard, and a command surface an agent can operate as easily as I can.</p>
+    <h2 class="section-label">contact</h2>
+{{INFO}}
+{{SOCIALS}}
+{{CRYPTO}}
+  </section>
+  <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects" hidden>
     <div class="grid">
 {{PROJECTS}}
     </div>
-  </section>
-  <section class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-label="contact" hidden>
-{{CONTACT}}
-{{SOCIALS}}
-{{CRYPTO}}
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
     <pre class="doc" tabindex="0">{{AGENTS}}</pre>
@@ -130,7 +133,7 @@ commands
       <input id="command-input" autocomplete="off" spellcheck="false" autocapitalize="off">
     </div>
     <p class="feedback" id="command-feedback" role="status"></p>
-    <p class="command-hint">theme &lt;name&gt; | search &lt;text&gt; | open &lt;project&gt;<br>projects | contact | guidelines | template<br>help | q</p>
+    <p class="command-hint">theme &lt;name&gt; | search &lt;text&gt; | open &lt;project&gt;<br>info | projects | guidelines | template<br>help | q</p>
   </form>
 </dialog>
 <dialog class="overlay" id="search-dialog" aria-labelledby="search-title">
@@ -202,7 +205,7 @@ const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
 const activate = (name, options = {}) => {
   const { focus = false, scroll = true } = options;
-  const tab = tabs.find((item) => item.dataset.tab === name) ?? tabs.find((item) => item.dataset.tab === "projects");
+  const tab = tabs.find((item) => item.dataset.tab === name) ?? tabs.find((item) => item.dataset.tab === "info");
   for (const item of tabs) {
     const selected = item === tab;
     item.setAttribute("aria-selected", selected);
@@ -423,10 +426,13 @@ const runCommand = (raw) => {
         return false;
       }
       return true;
+    case "info":
+    case "contact":
+      activate("info");
+      return true;
     case "projects":
     case "guidelines":
     case "template":
-    case "contact":
       activate(command.toLowerCase());
       return true;
     case "search":
@@ -535,8 +541,8 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const initial = location.hash.slice(1);
-activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "projects", { scroll: false });
+const initial = location.hash.slice(1) === "contact" ? "info" : location.hash.slice(1);
+activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "info", { scroll: false });
 </script>
 </body>
 </html>
