@@ -4,32 +4,32 @@ A static site for projects.
 
 ## Why this exists
 
-The repository table in [`batusaribay/batusaribay`](https://github.com/batusaribay/batusaribay)
-already lists every project with a description kept in sync from
-`Cargo.toml`. This site presents that table, the contact details, and the two
-reference documents in one place.
+The site is the one place for the project list, contact details, and the two
+reference documents. Data lives in this repository; nothing is fetched from a
+profile README.
 
 ## How it works
 
-`build.mjs` reads the profile README, extracts the repository table and the
-contact details, and fills `template.html`. It also inlines `content/agents.md`
-and `content/readme-template.md`. The result is a plain `index.html` and
+`build.mjs` reads `data/profile.json`, then fetches each project's `Cargo.toml`
+from `raw.githubusercontent.com` and takes the package description. It fills
+`template.html` and inlines `content/agents.md` and
+`content/readme-template.md`. The result is a plain `index.html` and
 `style.css`, with no framework and no runtime dependencies.
 
 The page is a tabbed terminal: six categories (projects, agent guidelines,
 readme template, contact, socials, crypto), one visible at a time, with a
-keybind bar that stays at the top while scrolling. Tabs update the URL hash, so a category can be linked
-directly. Without JavaScript the tabs hide and all categories stack.
+keybind bar that stays at the top while scrolling. Tabs update the URL hash, so
+a category can be linked directly. Without JavaScript the tabs hide and all
+categories stack.
 
 Previews are the images each repository keeps at the top of its README:
 `preview.png` by default, `demo.gif` for `saturn-art`. They are loaded from
 `raw.githubusercontent.com`, so updating a preview in a project repository
 updates the site without a rebuild.
 
-The workflow fetches the profile README from `raw.githubusercontent.com`, runs
-the build, and deploys `_site` to GitHub Pages. It runs on every push, on
-demand, and daily at 06:30 UTC, thirty minutes after the profile repository
-syncs its table.
+The workflow runs the build and deploys `_site` to GitHub Pages. It runs on
+every push, on demand, and daily at 06:30 UTC. The build needs network access
+for the `Cargo.toml` descriptions.
 
 The page has three themes: black (Omarchy's vantablack palette), everforest,
 and solitude. Black is the default. `t` cycles forward, `T` cycles back, and
@@ -45,7 +45,7 @@ time. Without JavaScript the page is a plain stack of categories.
 ## Usage
 
 ```bash
-node build.mjs --readme ~/Projects/profile/README.md --out _site
+node build.mjs --out _site
 xdg-open _site/index.html
 ```
 
@@ -56,15 +56,16 @@ scripts/sync-mds.sh
 ```
 
 The committed `index.html` is the last local build; CI always rebuilds the
-deployed copy from the current profile README.
+deployed copy.
 
 ## Notes
 
-* The README table is the source of truth. A malformed table fails the build.
-* Only rows pointing at `https://github.com/batusaribay/<name>` are accepted.
+* `data/profile.json` holds the email, XMR address, social links, and the
+  project list.
+* Descriptions come from each project's `Cargo.toml`. The build needs network
+  access and fails on a missing description.
 * A new preview filename must be added to `PREVIEW` in `build.mjs`.
 * The docs live in `content/agents.md` and `content/readme-template.md`.
-* Social links live in `SOCIALS` in `build.mjs`.
   `scripts/sync-mds.sh` copies them from `~/Dropbox/Notes` (or the directory
   passed as the first argument), rebuilds `index.html`, commits, and pushes.
 * Preview images keep their own colors: dark background, green `$` prompt,

@@ -1,0 +1,21 @@
+{
+  "email": "batusaribay@gmail.com",
+  "xmr": "8B86A6HgMiaLDUqLGgJ1359i8nV54Rd3cWRE6ZNepsjY94vCimXUcVeVfX4h6drv446fGGoaFxaLhXXLYYxMuzNyCcRBpRW",
+  "socials": [
+    { "name": "Hack The Box", "url": "https://app.hackthebox.com/users/2163551" },
+    { "name": "TryHackMe", "url": "https://tryhackme.com/p/batusaribay" },
+    { "name": "CyLab Academy", "url": "https://learn.cylabacademy.org/users/batusaribay" }
+  ],
+  "projects": [
+    "calc",
+    "deepseek-chat",
+    "dictionary",
+    "email",
+    "music-player",
+    "news",
+    "otw",
+    "saturn-art",
+    "web-search",
+    "wiki"
+  ]
+}

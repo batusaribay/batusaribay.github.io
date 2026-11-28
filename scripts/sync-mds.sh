@@ -3,15 +3,12 @@
 #
 #   scripts/sync-mds.sh [SOURCE_DIR]
 #
-# SOURCE_DIR defaults to ~/Dropbox/Notes. The profile README used for the
-# rebuild defaults to ~/Projects/profile/README.md and can be overridden with
-# the README environment variable.
+# SOURCE_DIR defaults to ~/Dropbox/Notes.
 
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 source_dir=${1:-"$HOME/Dropbox/Notes"}
-readme=${README:-"$HOME/Projects/profile/README.md"}
 
 for name in AGENTS.md README.template.md; do
     if [ ! -f "$source_dir/$name" ]; then
@@ -25,10 +22,8 @@ cp "$source_dir/README.template.md" "$root/content/readme-template.md"
 
 cd "$root"
 
-if [ -f "$readme" ] && command -v node >/dev/null 2>&1; then
-    node build.mjs --readme "$readme" --out .
-else
-    echo "sync-mds: skipped rebuild, no README at $readme" >&2
+if command -v node >/dev/null 2>&1; then
+    node build.mjs --out . || echo "sync-mds: rebuild failed; CI will rebuild" >&2
 fi
 
 git add content/agents.md content/readme-template.md

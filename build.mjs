@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Build the site from the profile README, the template, and the local docs.
+// Build the site from data/profile.json and each project's Cargo.toml.
 //
-//   node build.mjs --readme ~/Projects/profile/README.md --out _site
+//   node build.mjs [--out _site]
 //
-// No dependencies. The project table in the README is the source of truth.
+// No dependencies. Project descriptions are read from the repository that
+// owns them, so Cargo.toml stays the source of truth.
 
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -11,26 +12,18 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const USER = "batusaribay";
-const START = "<!-- repositories:start -->";
-const END = "<!-- repositories:end -->";
-const HEADER = "| Name | Description |";
 const NAME = /^[A-Za-z0-9_.-]+$/;
 const PREVIEW = { "saturn-art": "demo.gif" };
 const DEFAULT_PREVIEW = "preview.png";
-const SOCIALS = [
-  { name: "Hack The Box", url: "https://app.hackthebox.com/users/2163551" },
-  { name: "TryHackMe", url: "https://tryhackme.com/p/batusaribay" },
-  { name: "CyLab Academy", url: "https://learn.cylabacademy.org/users/batusaribay" },
-];
+const TIMEOUT_MS = 15_000;
 
-const USAGE = `Usage: node build.mjs --readme <PATH> [--out <DIR>]
+const USAGE = `Usage: node build.mjs [--out <DIR>]
 
-Generate the site from the repository table in a GitHub profile README.
+Generate the site from data/profile.json and each project's Cargo.toml.
 
 Options:
-  --readme <PATH>  Profile README containing the repositories markers
-  --out <DIR>      Output directory (default: _site)
-  -h, --help       Print help`;
+  --out <DIR>  Output directory (default: _site)
+  -h, --help   Print help`;
 
 class BuildError extends Error {}
 
@@ -39,15 +32,10 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  let readme = null;
   let out = "_site";
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
-    if (argument === "--readme") {
-      readme = argv[index + 1];
-      index += 1;
-      if (!readme) fail("--readme requires a path");
-    } else if (argument === "--out") {
+    if (argument === "--out") {
       out = argv[index + 1];
       index += 1;
       if (!out) fail("--out requires a directory");
@@ -58,8 +46,7 @@ function parseArgs(argv) {
       fail(`unknown argument: ${argument}\n\n${USAGE}`);
     }
   }
-  if (!readme) fail(`missing --readme\n\n${USAGE}`);
-  return { readme, out };
+  return { out };
 }
 
 const ENTITIES = {
@@ -74,107 +61,100 @@ function escape(value) {
   return value.replace(/[&<>"']/g, (character) => ENTITIES[character]);
 }
 
-function unescape(value) {
-  return value.replaceAll("\\|", "|").replaceAll("\\\\", "\\");
-}
-
-function divider(line) {
-  const match = /^\|(-+)\|(-+)\|$/.exec(line);
-  return match !== null;
-}
-
-function row(line) {
-  const match =
-    /^\| \[([A-Za-z0-9_.-]+)\]\(https:\/\/github\.com\/batusaribay\/([A-Za-z0-9_.-]+)\) \| (.*) \|$/.exec(
-      line,
-    );
-  if (!match) return null;
-  const [, name, linked, description] = match;
-  if (name !== linked) return null;
-  if (name === "." || name === "..") return null;
-  if (!NAME.test(name)) return null;
-  return { name, description };
-}
-
-function cleanDescription(value) {
-  if (value.replaceAll("\\|", "").includes("|")) {
-    fail("unescaped pipe in description");
+function loadProfile() {
+  const path = join(ROOT, "data", "profile.json");
+  let profile;
+  try {
+    profile = JSON.parse(readFileSync(path, "utf8"));
+  } catch (error) {
+    fail(`${path}: ${error.message}`);
   }
-  const description = unescape(value).split(/\s+/).filter(Boolean).join(" ");
-  if (!description) fail("empty description");
-  if (/[\x00-\x1f\x7f]/.test(description)) {
-    fail("control character in description");
+  if (!Array.isArray(profile.projects) || profile.projects.length === 0) {
+    fail(`${path}: projects must be a non-empty array`);
   }
+  const seen = new Set();
+  for (const name of profile.projects) {
+    if (typeof name !== "string" || !NAME.test(name) || name === "." || name === "..") {
+      fail(`${path}: invalid project name: ${JSON.stringify(name)}`);
+    }
+    if (seen.has(name)) fail(`${path}: duplicate project: ${name}`);
+    seen.add(name);
+  }
+  if (profile.email !== undefined && typeof profile.email !== "string") {
+    fail(`${path}: email must be a string`);
+  }
+  if (profile.xmr !== undefined && typeof profile.xmr !== "string") {
+    fail(`${path}: xmr must be a string`);
+  }
+  if (profile.socials !== undefined) {
+    if (!Array.isArray(profile.socials)) fail(`${path}: socials must be an array`);
+    for (const social of profile.socials) {
+      if (
+        typeof social?.name !== "string" ||
+        typeof social?.url !== "string" ||
+        !social.url.startsWith("https://")
+      ) {
+        fail(`${path}: each social needs a name and an https url`);
+      }
+    }
+  }
+  return profile;
+}
+
+async function fetchText(url) {
+  let last = "unknown error";
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (response.ok) return await response.text();
+      last = `${response.status} ${response.statusText}`;
+    } catch (error) {
+      last = error.message;
+    }
+  }
+  fail(`${url}: ${last}`);
+}
+
+async function cargoDescription(name) {
+  const url = `https://raw.githubusercontent.com/${USER}/${name}/HEAD/Cargo.toml`;
+  const text = await fetchText(url);
+  const match = /^description\s*=\s*"((?:[^"\\]|\\.)*)"\s*$/m.exec(text);
+  if (!match) fail(`${name}: Cargo.toml has no package description`);
+  const description = match[1]
+    .replaceAll('\\"', '"')
+    .replaceAll("\\\\", "\\")
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(" ");
+  if (!description) fail(`${name}: empty package description`);
   return description;
 }
 
-function parseProjects(text) {
-  const starts = text.split(START).length - 1;
-  const ends = text.split(END).length - 1;
-  if (starts !== 1 || ends !== 1) {
-    fail(`README must contain exactly one ${START} and ${END}`);
-  }
-  const start = text.indexOf(START);
-  const end = text.indexOf(END);
-  if (end < start + START.length) {
-    fail("repository end marker precedes the start marker");
-  }
-  const offset = text.slice(0, start).split("\n").length;
-  const lines = text
-    .slice(start + START.length, end)
-    .split("\n")
-    .map((line, index) => ({ line: offset + index, text: line.trim() }))
-    .filter((entry) => entry.text.length > 0);
-
-  if (lines.length < 3) fail("repository table is empty");
-  const [header, rule, ...rows] = lines;
-  if (header.text !== HEADER) {
-    fail(`line ${header.line}: expected ${JSON.stringify(HEADER)}`);
-  }
-  if (!divider(rule.text)) {
-    fail(`line ${rule.line}: expected a table divider`);
-  }
-
-  const projects = [];
-  const seen = new Set();
-  for (const entry of rows) {
-    const parsed = row(entry.text);
-    if (!parsed) fail(`line ${entry.line}: not a repository row: ${JSON.stringify(entry.text)}`);
-    if (seen.has(parsed.name)) {
-      fail(`line ${entry.line}: duplicate repository: ${parsed.name}`);
-    }
-    let description;
-    try {
-      description = cleanDescription(parsed.description);
-    } catch (error) {
-      fail(`line ${entry.line}: ${error.message}`);
-    }
-    seen.add(parsed.name);
-    projects.push({ name: parsed.name, description });
-  }
-  if (projects.length === 0) fail("repository table is empty");
-  return projects;
-}
-
-function contact(text) {
-  const email = /\[[^\]]*\]\(mailto:([^)]+)\)/.exec(text)?.[1];
+function contact(profile) {
+  const email = profile.email?.trim() ?? "";
   const value = email
     ? `<a href="mailto:${escape(email)}">${escape(email)}</a>`
     : "not set";
   return `    <p class="kv"><span class="key">email</span>${value}</p>`;
 }
 
-function crypto(text) {
-  const xmr = /XMR:\s*`([^`]+)`/.exec(text)?.[1];
+function crypto(profile) {
+  const xmr = profile.xmr?.trim() ?? "";
   const value = xmr ? `<code>${escape(xmr)}</code>` : "not set";
   return `    <p class="kv"><span class="key">XMR</span>${value}</p>`;
 }
 
-function socials() {
-  return SOCIALS.map(({ name, url }) => {
-    const label = url.replace(/^https?:\/\//, "");
-    return `    <p class="kv"><span class="key">${escape(name)}</span><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(label)}</a></p>`;
-  }).join("\n");
+function socials(profile) {
+  const links = profile.socials ?? [];
+  if (links.length === 0) {
+    return `    <p class="kv"><span class="key">links</span>not set</p>`;
+  }
+  return links
+    .map(({ name, url }) => {
+      const label = url.replace(/^https?:\/\//, "");
+      return `    <p class="kv"><span class="key">${escape(name)}</span><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(label)}</a></p>`;
+    })
+    .join("\n");
 }
 
 function card(project) {
@@ -193,10 +173,15 @@ function replaceAll(haystack, needle, value) {
   return haystack.replaceAll(needle, () => value);
 }
 
-function main() {
+async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const readme = readFileSync(args.readme, "utf8");
-  const projects = parseProjects(readme);
+  const profile = loadProfile();
+  const descriptions = await Promise.all(profile.projects.map(cargoDescription));
+  const projects = profile.projects.map((name, index) => ({
+    name,
+    description: descriptions[index],
+  }));
+
   const template = readFileSync(join(ROOT, "template.html"), "utf8");
   const agents = readFileSync(join(ROOT, "content", "agents.md"), "utf8");
   const readmeTemplate = readFileSync(
@@ -210,9 +195,9 @@ function main() {
     "{{PROJECTS}}",
     projects.map(card).join("\n"),
   );
-  document = replaceAll(document, "{{CONTACT}}", contact(readme));
-  document = replaceAll(document, "{{CRYPTO}}", crypto(readme));
-  document = replaceAll(document, "{{SOCIALS}}", socials());
+  document = replaceAll(document, "{{CONTACT}}", contact(profile));
+  document = replaceAll(document, "{{CRYPTO}}", crypto(profile));
+  document = replaceAll(document, "{{SOCIALS}}", socials(profile));
   document = replaceAll(document, "{{AGENTS}}", escape(agents));
   document = replaceAll(document, "{{README_TEMPLATE}}", escape(readmeTemplate));
 
@@ -230,7 +215,7 @@ function main() {
 }
 
 try {
-  main();
+  await main();
 } catch (error) {
   if (error instanceof BuildError) {
     console.error(`build: ${error.message}`);
