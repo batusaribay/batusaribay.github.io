@@ -1,7 +1,6 @@
 # batusaribay.github.io
 
-A static personal site: contact, crypto, projects, agent guidelines, and the
-README template.
+A static site for projects.
 
 ## Why this exists
 
