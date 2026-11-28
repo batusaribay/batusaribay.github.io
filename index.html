@@ -151,19 +151,26 @@ Defaults:
 * MIT license
 * Config: `~/.config/{name}/config.toml`, `%APPDATA%\{name}\config.toml` on
   Windows
+* Long human-readable output is paged.
+* Every paged command accepts `--no-pager` and honors `NO_PAGER`.
+* A bare `--cpm` reads at 1200 characters per minute; `--cpm N` sets the speed.
+* Wrap human-readable prose to the terminal width; never wrap JSON or machine
+  output.
 * Installable binary or script on PATH
 * Projects in `~/Projects/`, reusable scripts in `~/Work/scripts/`
 * No arguments prints help for command-driven tools
 * Data commands work piped
 * Stdout for data, stderr for diagnostics
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
-* Color: terminal palette, ANSI attributes only, auto/always/never; help is
-  plain
+* Color: terminal palette, ANSI attributes only, automatic on a tty; honor
+  NO_COLOR, CLICOLOR, and CLICOLOR_FORCE; help is plain
 * Cargo description: &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;
 * README follows `README.template.md`: use the sections that apply, keep the
   order, add nothing else
 * Comments only where the code cannot explain itself
 * Reject dependencies and abstractions the requirement does not need
+* Commit and push each working change; sync the site when AGENTS.md or
+  README.template.md changes.
 </pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
@@ -209,7 +216,7 @@ Optional. Reads ``~/.config/{name}/config.toml`` if present. On Windows,
 otherwise.
 
 ```toml
-default content
+default config content
 ```
 
 ## Installation

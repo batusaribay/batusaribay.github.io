@@ -40,7 +40,7 @@ Optional. Reads ``~/.config/{name}/config.toml`` if present. On Windows,
 otherwise.
 
 ```toml
-default content
+default config content
 ```
 
 ## Installation
