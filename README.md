@@ -4,17 +4,18 @@ A static site for projects.
 
 ## Why this exists
 
-The site is the one place for the project list, contact details, and the two
-reference documents. Data lives in this repository; nothing is fetched from a
-profile README.
+Project information tends to be scattered across repository pages, a profile,
+and notes. This site collects it into one static page with previews and
+reference documents. It is plain HTML and CSS, so GitHub Pages can host it
+without a server or a framework.
 
 ## How it works
 
-`build.mjs` reads `data/profile.json`, then fetches each project's `Cargo.toml`
-from `raw.githubusercontent.com` and takes the package description. It fills
+`build.mjs` reads `data/profile.json`, fetches each project's `Cargo.toml` from
+`raw.githubusercontent.com`, and uses its package description. It fills
 `template.html` and inlines `content/agents.md` and
-`content/readme-template.md`. The result is a plain `index.html` and
-`style.css`, with no framework and no runtime dependencies.
+`content/readme-template.md`. The output is `index.html` and `style.css`, with
+no framework and no runtime dependencies.
 
 The page is a tabbed terminal: six categories (projects, agent guidelines,
 readme template, contact, socials, crypto), one visible at a time, with a
@@ -24,16 +25,16 @@ categories stack.
 
 Previews are the images each repository keeps at the top of its README:
 `preview.png` by default, `demo.gif` for `saturn-art`. They are loaded from
-`raw.githubusercontent.com`, so updating a preview in a project repository
-updates the site without a rebuild.
+`raw.githubusercontent.com`, so a new preview in a project repository appears
+without a rebuild.
 
-The workflow runs the build and deploys `_site` to GitHub Pages. It runs on
-every push, on demand, and daily at 06:30 UTC. The build needs network access
-for the `Cargo.toml` descriptions.
+The workflow builds the site and deploys `_site` to GitHub Pages on every push,
+on demand, and daily at 06:30 UTC. The build needs network access for the
+`Cargo.toml` descriptions.
 
-The page has three themes: black (Omarchy's vantablack palette), everforest,
-and solitude. Black is the default. `t` cycles forward, `T` cycles back, and
-the choice is kept in `localStorage`.
+The page has three themes: black, everforest, and solitude. Black is the
+default. `t` cycles forward, `T` cycles back, and the choice is stored in
+`localStorage`.
 
 About forty lines of inline JavaScript handle vim-style navigation: `h` `j`
 `k` `l` move between projects along the visible grid, `Enter` opens the
@@ -49,25 +50,25 @@ node build.mjs --out _site
 xdg-open _site/index.html
 ```
 
-Sync the two documents from Dropbox, rebuild, commit, and push:
+Optional document refresh:
 
 ```bash
-scripts/sync-mds.sh
+scripts/sync-mds.sh [SOURCE_DIR]
 ```
 
-The committed `index.html` is the last local build; CI always rebuilds the
-deployed copy.
+The committed `index.html` is the last local build; CI rebuilds the deployed
+copy.
 
 ## Notes
 
-* `data/profile.json` holds the email, XMR address, social links, and the
-  project list.
-* Descriptions come from each project's `Cargo.toml`. The build needs network
-  access and fails on a missing description.
-* A new preview filename must be added to `PREVIEW` in `build.mjs`.
-* The docs live in `content/agents.md` and `content/readme-template.md`.
-  `scripts/sync-mds.sh` copies them from `~/Dropbox/Notes` (or the directory
-  passed as the first argument), rebuilds `index.html`, commits, and pushes.
+* `data/profile.json` holds the email, XMR address, social links, and project
+  list.
+* Project descriptions come from each repository's `Cargo.toml`. The build
+  needs network access and fails when a description is missing.
+* A new preview filename goes in `PREVIEW` in `build.mjs`.
+* The docs are `content/agents.md` and `content/readme-template.md`.
+  `scripts/sync-mds.sh` copies them from `SOURCE_DIR`, rebuilds, commits, and
+  pushes.
 * Preview images keep their own colors: dark background, green `$` prompt,
   white and gray text. The site does not tint them.
 * The look is character based: monospace type, box-drawing panel borders with
