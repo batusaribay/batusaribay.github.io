@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
 <title>Batu Saribay</title>
 <link rel="stylesheet" href="style.css">
 <script>
 try {
   const stored = localStorage.getItem("theme");
-  if (["black", "everforest", "solitude"].includes(stored)) {
+  if (["black", "everforest", "solitude", "tokyo-night", "white"].includes(stored)) {
     document.documentElement.dataset.theme = stored;
   }
 } catch (error) {}
@@ -64,6 +64,8 @@ try {
         <button type="button" data-theme-option="black">black</button>
         <button type="button" data-theme-option="everforest">everforest</button>
         <button type="button" data-theme-option="solitude">solitude</button>
+        <button type="button" data-theme-option="tokyo-night">tokyo-night</button>
+        <button type="button" data-theme-option="white">white</button>
       </div>
     </details>
   </div>
@@ -153,7 +155,7 @@ commands
 </dialog>
 <div class="toast" id="toast" hidden></div>
 <script>
-const themes = ["black", "everforest", "solitude"];
+const themes = ["black", "everforest", "solitude", "tokyo-night", "white"];
 const root = document.documentElement;
 const themePicker = document.getElementById("theme-picker");
 const themeCurrent = document.getElementById("theme-current");

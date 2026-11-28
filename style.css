@@ -23,6 +23,23 @@ html[data-theme="solitude"] {
   --line: #343d41;
   --line-hover: #798186;
 }
+html[data-theme="tokyo-night"] {
+  --bg: #1a1b26;
+  --fg: #a9b1d6;
+  --muted: #7c85a8;
+  --bright: #c0caf5;
+  --line: #292e42;
+  --line-hover: #7aa2f7;
+}
+html[data-theme="white"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #6e6e6e;
+  --bright: #000000;
+  --line: #c0c0c0;
+  --line-hover: #6e6e6e;
+}
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
