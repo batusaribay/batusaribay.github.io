@@ -20,7 +20,7 @@ CLI Dev:
 * Works when piped
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
 * Color: terminal palette, ANSI attributes only, help is plain
-* Cargo description: "A Rust CLI for <purpose>" or "A Rust CLI to <action>"
+* Cargo description: "A Rust CLI to <action>" or "A Rust CLI for <purpose>"
 * README follows README.template.md
 * Comments only where code cannot explain itself
 * No unnecessary dependencies

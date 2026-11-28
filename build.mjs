@@ -217,9 +217,6 @@ async function main() {
 try {
   await main();
 } catch (error) {
-  if (error instanceof BuildError) {
-    console.error(`build: ${error.message}`);
-    process.exit(1);
-  }
-  throw error;
+  console.error(`build: ${error.message}`);
+  process.exit(1);
 }

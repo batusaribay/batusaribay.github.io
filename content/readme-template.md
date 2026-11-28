@@ -35,9 +35,9 @@ Only what the reader cannot infer.
 
 ## Config
 
-Optional. Reads ``~/.config/{name}/config.toml`` if present. On Windows,
-``APPDATA%\{name}\config.toml``. Flags override the file; defaults apply
-otherwise.
+Optional. Reads `~/.config/{name}/config.toml` if present, or
+`%APPDATA%\{name}\config.toml` on Windows. Flags override the file; defaults
+apply otherwise.
 
 ```toml
 default config content

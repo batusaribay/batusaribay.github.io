@@ -157,7 +157,7 @@ CLI Dev:
 * Works when piped
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
 * Color: terminal palette, ANSI attributes only, help is plain
-* Cargo description: &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;
+* Cargo description: &quot;A Rust CLI to &lt;action&gt;&quot; or &quot;A Rust CLI for &lt;purpose&gt;&quot;
 * README follows README.template.md
 * Comments only where code cannot explain itself
 * No unnecessary dependencies
@@ -204,9 +204,9 @@ Only what the reader cannot infer.
 
 ## Config
 
-Optional. Reads ``~/.config/{name}/config.toml`` if present. On Windows,
-``APPDATA%\{name}\config.toml``. Flags override the file; defaults apply
-otherwise.
+Optional. Reads `~/.config/{name}/config.toml` if present, or
+`%APPDATA%\{name}\config.toml` on Windows. Flags override the file; defaults
+apply otherwise.
 
 ```toml
 default config content
