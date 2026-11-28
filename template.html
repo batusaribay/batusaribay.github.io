@@ -99,7 +99,8 @@ try {
   h l        move left and right
   enter      open the focused project
   O          open in a new tab
-  y          copy the project link
+  y          copy the focused project link
+  Y          copy the current tab
   /          search projects
   g G        first or last
   d u        half page
@@ -346,23 +347,48 @@ const focusedLink = () => {
   return card?.querySelector("a") ?? null;
 };
 
-const copyFocused = async () => {
-  const link = focusedLink();
-  if (!link) return;
+const writeClipboard = async (text) => {
   try {
-    await navigator.clipboard.writeText(link.href);
-    toast("copied");
+    await navigator.clipboard.writeText(text);
   } catch (error) {
     const textarea = document.createElement("textarea");
-    textarea.value = link.href;
+    textarea.value = text;
     textarea.style.position = "fixed";
     textarea.style.opacity = "0";
     document.body.append(textarea);
     textarea.select();
     document.execCommand("copy");
     textarea.remove();
-    toast("copied");
   }
+  toast("copied");
+};
+
+const copyFocused = async () => {
+  const link = focusedLink();
+  if (link) await writeClipboard(link.href);
+};
+
+const currentPanel = () => document.querySelector('[role="tabpanel"]:not([hidden])');
+
+const panelText = () => {
+  const panel = currentPanel();
+  if (!panel) return "";
+  if (panel.id === "panel-projects") {
+    return Array.from(panel.querySelectorAll(".card"))
+      .map((card) => {
+        const name = card.dataset.name ?? "";
+        const url = card.querySelector("h3 a")?.href ?? "";
+        const description = card.querySelector("p")?.textContent ?? "";
+        return `${name}\n${url}\n${description}`;
+      })
+      .join("\n\n");
+  }
+  return panel.innerText.trim();
+};
+
+const copyTab = async () => {
+  const text = panelText();
+  if (text) await writeClipboard(text);
 };
 
 const helpDialog = document.getElementById("help-dialog");
@@ -511,6 +537,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (key === "y") { event.preventDefault(); copyFocused(); return; }
+  if (key === "Y") { event.preventDefault(); copyTab(); return; }
   if (key === "O") {
     event.preventDefault();
     const link = focusedLink();

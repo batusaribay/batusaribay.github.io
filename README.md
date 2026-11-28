@@ -39,8 +39,9 @@ sets one directly, and the choice is stored in `localStorage`.
 The top bar holds the tabs, a search button, a `?` button for the key map, a
 `:` button for the command palette, and the theme picker. `/` opens the project search.
 `h` `j` `k` `l` move between projects, `Enter` opens the focused project, `O`
-opens it in a new tab, `y` copies its link, `g` and `G` go to the first and
-last, `d` and `u` move half a page, `1` to `6` jump to a tab, and `H`/`L` or
+opens it in a new tab, `y` copies its link, and `Y` copies everything on the
+current tab, `g` and `G` go to the first and
+last, `d` and `u` move half a page, `1` to `4` jump to a tab, and `H`/`L` or
 the left and right arrows switch tabs. On the guidelines and template tabs,
 `j`, `k`, and the arrows scroll the document box. `?` shows all keys at any
 time.
