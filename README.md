@@ -17,9 +17,9 @@ without a server or a framework.
 `content/readme-template.md`. The output is `index.html` and `style.css`, with
 no framework and no runtime dependencies.
 
-The page is a tabbed terminal: six categories (projects, agent guidelines,
-readme template, contact, socials, crypto), one visible at a time, with a top
-bar that stays at the top while scrolling. Tabs update the URL hash, so
+The page is a tabbed terminal: four categories (projects, agent guidelines,
+readme template, contact), one visible at a time, with a top bar that stays at
+the top while scrolling. Tabs update the URL hash, so
 a category can be linked directly. Without JavaScript the tabs hide and all
 categories stack.
 
@@ -36,8 +36,8 @@ The page has three themes: black, everforest, and solitude. Everforest is the
 default. `t` cycles forward, `T` cycles back, the theme picker in the top bar
 sets one directly, and the choice is stored in `localStorage`.
 
-The top bar holds the tabs, a search button and field, a `?` button for the key
-map, a `:` button for the command palette, and the theme picker. On projects, `/` focuses the filter.
+The top bar holds the tabs, a search button, a `?` button for the key map, a
+`:` button for the command palette, and the theme picker. `/` opens the project search.
 `h` `j` `k` `l` move between projects, `Enter` opens the focused project, `O`
 opens it in a new tab, `y` copies its link, `g` and `G` go to the first and
 last, `d` and `u` move half a page, `1` to `6` jump to a tab, and `H`/`L` or
@@ -45,11 +45,11 @@ the left and right arrows switch tabs. On the guidelines and template tabs,
 `j`, `k`, and the arrows scroll the document box. `?` shows all keys at any
 time.
 
-The command palette accepts `:theme everforest`, `:filter rust`,
+The command palette accepts `:theme everforest`, `:search rust`,
 `:open calc`, `:help`, and `:q`.
 
-On mobile the tabs scroll horizontally, the `?`, `:`, and theme controls are
-available as buttons and a menu, and the project filter is a normal input.
+On mobile the tabs scroll horizontally, the `?`, `:`, search, and theme controls
+are available as buttons and a menu, and search opens in a dialog.
 Without JavaScript the page is a plain stack of categories.
 
 ## Usage

@@ -148,34 +148,31 @@ body {
   color: var(--bright);
 }
 .panel { padding-top: 1.5rem; }
-.search-box {
+.search-results {
   display: flex;
-  flex: 0 1 18rem;
-  align-items: center;
-  gap: 0.45rem;
-  height: 2rem;
-  min-width: 0;
-  padding: 0 0.55rem;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  flex-direction: column;
+  max-height: 50vh;
+  margin-top: 0.6rem;
+  overflow: auto;
 }
-.search-box:focus-within { border-color: var(--fg); }
-.search-prompt { color: var(--muted); }
-.search-input {
-  flex: 1 1 auto;
-  width: auto;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
+.search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid var(--line);
   color: var(--fg);
-  font: inherit;
-  font-size: 0.95rem;
+  text-decoration: none;
 }
-.search-input:focus { outline: none; }
-.filter-empty {
-  margin: 0;
+.search-result:hover,
+.search-result:focus-visible {
+  background: var(--line);
+  outline: none;
+}
+.search-name { color: var(--bright); }
+.search-desc {
   color: var(--muted);
+  font-size: 0.85rem;
 }
 .kv {
   display: grid;
@@ -343,13 +340,6 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
     width: 2.75rem;
     height: 2.75rem;
   }
-  .search-box {
-    flex: 1 1 100%;
-    order: 0;
-    height: 2.75rem;
-    padding: 0 0.65rem;
-  }
-  .search-input { font-size: 1rem; }
   .theme-options {
     min-width: 10rem;
   }

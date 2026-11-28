@@ -35,21 +35,14 @@ try {
 <body>
 <h1 class="sr-only">Batu Saribay</h1>
 <div class="topbar">
-  <div class="search-box" id="search-box" hidden>
-    <span class="search-prompt" aria-hidden="true">/</span>
-    <label class="sr-only" for="project-filter">Filter projects</label>
-    <input class="search-input" id="project-filter" type="search" autocomplete="off" spellcheck="false">
-  </div>
   <div class="tabs" role="tablist" aria-label="Categories">
     <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" tabindex="0" data-tab="projects">projects</button>
     <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
     <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
     <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">contact</button>
-    <button class="tab" role="tab" id="tab-socials" aria-controls="panel-socials" aria-selected="false" tabindex="-1" data-tab="socials">socials</button>
-    <button class="tab" role="tab" id="tab-crypto" aria-controls="panel-crypto" aria-selected="false" tabindex="-1" data-tab="crypto">crypto</button>
   </div>
   <div class="controls">
-    <button type="button" class="control" id="filter-toggle" title="Filter (/)" aria-label="Filter projects" aria-expanded="false">
+    <button type="button" class="control" id="search-button" title="Search (/)" aria-label="Search projects">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.2"/>
         <path d="M10.2 10.2 13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
@@ -129,7 +122,6 @@ try {
         <p>A Rust CLI to read Wikipedia</p>
       </article>
     </div>
-    <p class="filter-empty" id="filter-empty" hidden>no matches</p>
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
     <pre class="doc" tabindex="0">Replies:
@@ -228,14 +220,10 @@ This project is licensed under the [MIT License](LICENSE).
   </section>
   <section class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-label="contact" hidden>
     <p class="kv"><span class="key">email</span><a href="mailto:batusaribay@gmail.com">batusaribay@gmail.com</a></p>
-  </section>
-  <section class="panel" role="tabpanel" id="panel-socials" aria-labelledby="tab-socials" data-label="socials" hidden>
     <p class="kv"><span class="key">GitHub</span><a href="https://github.com/batusaribay" target="_blank" rel="noreferrer">github.com/batusaribay</a></p>
     <p class="kv"><span class="key">Hack The Box</span><a href="https://app.hackthebox.com/users/2163551" target="_blank" rel="noreferrer">app.hackthebox.com/users/2163551</a></p>
     <p class="kv"><span class="key">TryHackMe</span><a href="https://tryhackme.com/p/batusaribay" target="_blank" rel="noreferrer">tryhackme.com/p/batusaribay</a></p>
     <p class="kv"><span class="key">CyLab Academy</span><a href="https://learn.cylabacademy.org/users/batusaribay" target="_blank" rel="noreferrer">learn.cylabacademy.org/users/batusaribay</a></p>
-  </section>
-  <section class="panel" role="tabpanel" id="panel-crypto" aria-labelledby="tab-crypto" data-label="crypto" hidden>
     <p class="kv"><span class="key">XMR</span><code>8B86A6HgMiaLDUqLGgJ1359i8nV54Rd3cWRE6ZNepsjY94vCimXUcVeVfX4h6drv446fGGoaFxaLhXXLYYxMuzNyCcRBpRW</code></p>
   </section>
 </main>
@@ -251,13 +239,13 @@ This project is licensed under the [MIT License](LICENSE).
   enter      open the focused project
   O          open in a new tab
   y          copy the project link
-  /          filter projects
+  /          search projects
   g G        first or last
   d u        half page
   ↑ ↓        scroll
   ← →        switch tabs
   H L        previous or next tab
-  1-6        jump to a tab
+  1-4        jump to a tab
 
 page
   ?          this help
@@ -267,7 +255,7 @@ page
 
 commands
   :theme everforest
-  :filter rust
+  :search rust
   :open calc
   :help
   :q</pre>
@@ -285,8 +273,23 @@ commands
       <input id="command-input" autocomplete="off" spellcheck="false" autocapitalize="off">
     </div>
     <p class="feedback" id="command-feedback" role="status"></p>
-    <p class="command-hint">theme &lt;name&gt; | filter &lt;text&gt; | open &lt;project&gt;<br>projects | contact | socials | crypto | guidelines | template<br>help | q</p>
+    <p class="command-hint">theme &lt;name&gt; | search &lt;text&gt; | open &lt;project&gt;<br>projects | contact | guidelines | template<br>help | q</p>
   </form>
+</dialog>
+<dialog class="overlay" id="search-dialog" aria-labelledby="search-title">
+  <div class="overlay-body">
+    <div class="overlay-head">
+      <h2 id="search-title">search</h2>
+      <button type="button" class="control close" data-close="search-dialog" aria-label="Close">x</button>
+    </div>
+    <label class="sr-only" for="search-input">Search projects</label>
+    <div class="command-line">
+      <span class="prompt" aria-hidden="true">/</span>
+      <input id="search-input" autocomplete="off" spellcheck="false" autocapitalize="off">
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <p class="feedback" id="search-feedback" role="status"></p>
+  </div>
 </dialog>
 <div class="toast" id="toast" hidden></div>
 <script>
@@ -352,12 +355,6 @@ const activate = (name, options = {}) => {
   for (const panel of panels) {
     panel.hidden = panel.id !== `panel-${tab.dataset.tab}`;
   }
-  if (tab.dataset.tab !== "projects" && !searchBox.hidden) {
-    filterInput.value = "";
-    applyFilter();
-    searchBox.hidden = true;
-    filterToggle.setAttribute("aria-expanded", "false");
-  }
   if (focus) tab.focus();
   if (scroll) window.scrollTo(0, 0);
   tab.scrollIntoView({ inline: "center", block: "nearest" });
@@ -374,63 +371,59 @@ const stepTab = (delta) => {
   activate(tabs[next].dataset.tab, { focus: true });
 };
 
-const searchBox = document.getElementById("search-box");
-const filterInput = document.getElementById("project-filter");
-const filterToggle = document.getElementById("filter-toggle");
-const filterEmpty = document.getElementById("filter-empty");
 const allCards = Array.from(document.querySelectorAll("#panel-projects .card"));
+const searchDialog = document.getElementById("search-dialog");
+const searchInput = document.getElementById("search-input");
+const searchResults = document.getElementById("search-results");
+const searchFeedback = document.getElementById("search-feedback");
+const searchButton = document.getElementById("search-button");
 
-const applyFilter = () => {
-  const query = filterInput.value.trim().toLowerCase();
-  let visible = 0;
-  for (const card of allCards) {
-    const match = query === "" || card.textContent.toLowerCase().includes(query);
-    card.hidden = !match;
-    if (match) visible += 1;
+const searchItems = allCards.map((card) => ({
+  name: card.dataset.name,
+  description: card.querySelector("p")?.textContent ?? "",
+  href: card.querySelector("h3 a")?.href ?? "",
+}));
+
+const renderSearch = () => {
+  const query = searchInput.value.trim().toLowerCase();
+  const matches = searchItems.filter((item) =>
+    `${item.name} ${item.description}`.toLowerCase().includes(query)
+  );
+  searchResults.replaceChildren();
+  for (const item of matches) {
+    const link = document.createElement("a");
+    link.className = "search-result";
+    link.href = item.href;
+    const name = document.createElement("span");
+    name.className = "search-name";
+    name.textContent = item.name;
+    const description = document.createElement("span");
+    description.className = "search-desc";
+    description.textContent = item.description;
+    link.append(name, description);
+    searchResults.append(link);
   }
-  filterEmpty.hidden = visible > 0;
+  searchFeedback.textContent =
+    matches.length === 0
+      ? "no matches"
+      : `${matches.length} project${matches.length === 1 ? "" : "s"}`;
 };
 
-const openFilter = () => {
-  searchBox.hidden = false;
-  filterToggle.setAttribute("aria-expanded", "true");
-  activate("projects", { scroll: false });
-  filterInput.focus();
-  filterInput.select();
+const openSearch = (initial = "") => {
+  if (!searchDialog.open) searchDialog.showModal();
+  searchInput.value = initial;
+  renderSearch();
+  searchInput.focus();
+  searchInput.select();
 };
 
-const closeFilter = () => {
-  if (filterInput.value.trim() === "") {
-    searchBox.hidden = true;
-    filterToggle.setAttribute("aria-expanded", "false");
-  }
-};
-
-filterToggle.addEventListener("pointerdown", (event) => event.preventDefault());
-filterToggle.addEventListener("click", () => {
-  if (searchBox.hidden) {
-    openFilter();
-  } else {
-    filterInput.value = "";
-    applyFilter();
-    searchBox.hidden = true;
-    filterToggle.setAttribute("aria-expanded", "false");
-    filterInput.blur();
-  }
-});
-
-filterInput.addEventListener("blur", closeFilter);
-filterInput.addEventListener("input", applyFilter);
-filterInput.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    filterInput.value = "";
-    applyFilter();
-    closeFilter();
-    filterInput.blur();
-    event.stopPropagation();
-  } else if (event.key === "Enter") {
+searchButton.addEventListener("click", () => openSearch());
+searchInput.addEventListener("input", renderSearch);
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
     event.preventDefault();
-    filterInput.blur();
+    const first = searchResults.querySelector("a");
+    if (first) window.location.href = first.href;
   }
 });
 
@@ -540,7 +533,7 @@ for (const button of document.querySelectorAll("[data-close]")) {
   });
 }
 
-for (const dialog of [helpDialog, commandDialog]) {
+for (const dialog of [helpDialog, commandDialog, searchDialog]) {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog(dialog);
   });
@@ -579,15 +572,13 @@ const runCommand = (raw) => {
     case "guidelines":
     case "template":
     case "contact":
-    case "socials":
-    case "crypto":
       activate(command.toLowerCase());
       return true;
+    case "search":
     case "filter":
-      activate("projects");
-      filterInput.value = argument;
-      applyFilter();
-      return true;
+      closeDialog(commandDialog);
+      openSearch(argument);
+      return false;
     case "open":
       if (!openProject(argument)) {
         feedback.textContent = `unknown project: ${argument}`;
@@ -615,7 +606,7 @@ document.getElementById("command-form").addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (helpDialog.open || commandDialog.open) return;
+  if (helpDialog.open || commandDialog.open || searchDialog.open) return;
   const target = event.target;
   const editable = target instanceof Element ? target.closest("input, textarea, select, [contenteditable]") : null;
   if (editable && !editable.closest("dialog:not([open])")) return;
@@ -625,18 +616,12 @@ document.addEventListener("keydown", (event) => {
 
   if (key === "?") { event.preventDefault(); openHelp(); return; }
   if (key === ":") { event.preventDefault(); openCommand(); return; }
-  if (key === "/") {
-    event.preventDefault();
-    activate("projects");
-    openFilter();
-    filterInput.select();
-    return;
-  }
+  if (key === "/") { event.preventDefault(); openSearch(); return; }
   if (key === "ArrowLeft") { event.preventDefault(); stepTab(-1); return; }
   if (key === "ArrowRight") { event.preventDefault(); stepTab(1); return; }
   if (key === "H") { event.preventDefault(); stepTab(-1); return; }
   if (key === "L") { event.preventDefault(); stepTab(1); return; }
-  if (/^[1-6]$/.test(key) && Number(key) <= tabs.length) {
+  if (/^[1-9]$/.test(key) && Number(key) <= tabs.length) {
     event.preventDefault();
     activate(tabs[Number(key) - 1].dataset.tab, { focus: true });
     return;
@@ -672,14 +657,6 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (key === "Escape") {
-    if (!searchBox.hidden) {
-      filterInput.value = "";
-      applyFilter();
-      searchBox.hidden = true;
-      filterToggle.setAttribute("aria-expanded", "false");
-      filterInput.blur();
-      return;
-    }
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     return;
   }
@@ -705,7 +682,6 @@ document.addEventListener("keydown", (event) => {
 
 const initial = location.hash.slice(1);
 activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "projects", { scroll: false });
-applyFilter();
 </script>
 </body>
 </html>
