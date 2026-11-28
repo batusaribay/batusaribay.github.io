@@ -32,7 +32,7 @@ The workflow builds the site and deploys `_site` to GitHub Pages on every push,
 on demand, and daily at 06:30 UTC. The build needs network access for the
 `Cargo.toml` descriptions.
 
-The page has three themes: black, everforest, and solitude. Black is the
+The page has three themes: black, everforest, and solitude. Everforest is the
 default. `t` cycles forward, `T` cycles back, the theme picker in the top bar
 sets one directly, and the choice is stored in `localStorage`.
 

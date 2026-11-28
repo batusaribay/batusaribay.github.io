@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="everforest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,7 +48,14 @@ try {
     <button type="button" class="control" id="help-button" title="Keys (?)" aria-label="Show keys">?</button>
     <button type="button" class="control" id="command-button" title="Command (:)" aria-label="Command palette">:</button>
     <details class="theme-picker" id="theme-picker">
-      <summary class="control theme-current" id="theme-current">black</summary>
+      <summary class="control theme-current" id="theme-current" aria-label="Theme: everforest" title="Theme: everforest">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="5" height="5" fill="currentColor"/>
+          <rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <rect x="9" y="9" width="5" height="5" fill="currentColor"/>
+        </svg>
+      </summary>
       <div class="theme-options">
         <button type="button" data-theme-option="black">black</button>
         <button type="button" data-theme-option="everforest">everforest</button>
@@ -60,8 +67,13 @@ try {
 <main>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects">
     <div class="filter-row">
-      <label class="filter-label" for="project-filter">filter</label>
-      <input class="filter-input" id="project-filter" type="search" placeholder="projects" autocomplete="off" spellcheck="false">
+      <button type="button" class="control filter-toggle" id="filter-toggle" aria-label="Filter projects" aria-expanded="false" title="Filter (/)">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M10.2 10.2 13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </button>
+      <input class="filter-input" id="project-filter" type="search" aria-label="Filter projects" autocomplete="off" spellcheck="false" hidden>
     </div>
     <div class="grid">
 {{PROJECTS}}
@@ -140,13 +152,14 @@ const root = document.documentElement;
 const themePicker = document.getElementById("theme-picker");
 const themeCurrent = document.getElementById("theme-current");
 const themeOptions = Array.from(document.querySelectorAll("[data-theme-option]"));
-let theme = themes.includes(root.dataset.theme) ? root.dataset.theme : "black";
+let theme = themes.includes(root.dataset.theme) ? root.dataset.theme : "everforest";
 
 const applyTheme = (name, persist) => {
   if (!themes.includes(name)) return false;
   theme = name;
   root.dataset.theme = name;
-  themeCurrent.textContent = name;
+  themeCurrent.setAttribute("aria-label", `Theme: ${name}`);
+  themeCurrent.title = `Theme: ${name}`;
   for (const option of themeOptions) {
     option.toggleAttribute("data-active", option.dataset.themeOption === name);
   }
@@ -213,6 +226,7 @@ const stepTab = (delta) => {
 };
 
 const filterInput = document.getElementById("project-filter");
+const filterToggle = document.getElementById("filter-toggle");
 const filterEmpty = document.getElementById("filter-empty");
 const allCards = Array.from(document.querySelectorAll("#panel-projects .card"));
 
@@ -227,11 +241,34 @@ const applyFilter = () => {
   filterEmpty.hidden = visible > 0;
 };
 
+const openFilter = () => {
+  filterInput.hidden = false;
+  filterToggle.setAttribute("aria-expanded", "true");
+  filterInput.focus();
+};
+
+const closeFilter = () => {
+  if (filterInput.value.trim() === "") {
+    filterInput.hidden = true;
+    filterToggle.setAttribute("aria-expanded", "false");
+  }
+};
+
+filterToggle.addEventListener("click", () => {
+  if (filterInput.hidden) {
+    openFilter();
+  } else {
+    filterInput.focus();
+  }
+});
+
+filterInput.addEventListener("blur", closeFilter);
 filterInput.addEventListener("input", applyFilter);
 filterInput.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     filterInput.value = "";
     applyFilter();
+    closeFilter();
     filterInput.blur();
     event.stopPropagation();
   } else if (event.key === "Enter") {
@@ -436,7 +473,7 @@ document.addEventListener("keydown", (event) => {
   if (key === "/") {
     event.preventDefault();
     activate("projects");
-    filterInput.focus();
+    openFilter();
     filterInput.select();
     return;
   }
