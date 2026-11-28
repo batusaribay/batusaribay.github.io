@@ -240,12 +240,18 @@ const searchItems = allCards.map((card) => ({
   href: card.querySelector("h3 a")?.href ?? "",
 }));
 
+const projectCount = (count) => `${count} project${count === 1 ? "" : "s"}`;
+
 const renderSearch = () => {
   const query = searchInput.value.trim().toLowerCase();
+  searchResults.replaceChildren();
+  if (!query) {
+    searchFeedback.textContent = `${projectCount(searchItems.length)} · type to search`;
+    return;
+  }
   const matches = searchItems.filter((item) =>
     `${item.name} ${item.description}`.toLowerCase().includes(query)
   );
-  searchResults.replaceChildren();
   for (const item of matches) {
     const link = document.createElement("a");
     link.className = "search-result";
@@ -262,7 +268,7 @@ const renderSearch = () => {
   searchFeedback.textContent =
     matches.length === 0
       ? "no matches"
-      : `${matches.length} project${matches.length === 1 ? "" : "s"}`;
+      : projectCount(matches.length);
 };
 
 const openSearch = (initial = "") => {
