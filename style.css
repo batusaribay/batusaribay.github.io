@@ -106,6 +106,10 @@ body {
   text-align: center;
   cursor: pointer;
 }
+.control .glyph {
+  display: block;
+  transform: translateY(1px);
+}
 .control:hover {
   color: var(--bright);
   border-color: var(--line-hover);
