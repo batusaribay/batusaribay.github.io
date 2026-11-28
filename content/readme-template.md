@@ -1,16 +1,16 @@
 # {name}
 
-"A Rust CLI for <purpose>" or "A Rust CLI to <action>".
+A Rust CLI to <action> or A rust CLI for <purpose>
 
 ![{name} in a terminal](preview.png or maybe demo.gif)
 
 ## Why this exists
 
-...
+Problem, audience, what this replaces. One paragraph.
 
 ## How it works
 
-...
+Architecture
 
 ## Usage
 
@@ -31,17 +31,19 @@ Examples
 
 ## Notes
 
-(write only about the essential things)
+Only what the reader cannot infer.
 
 ## Config
 
-Optional. Reads `~/.config/{name}/config.toml` if present. Flags override the file; defaults apply otherwise.
+Optional. Reads ``~/.config/{name}/config.toml`` if present. On Windows,
+``APPDATA%\{name}\config.toml``. Flags override the file; defaults apply
+otherwise.
 
 ```toml
-default content of config.toml
+default content
 ```
 
-## Install
+## Installation
 
 **Requirements:** Rust <rust-version>+ and `git`.
 

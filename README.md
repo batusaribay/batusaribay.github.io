@@ -36,8 +36,8 @@ The page has three themes: black, everforest, and solitude. Everforest is the
 default. `t` cycles forward, `T` cycles back, the theme picker in the top bar
 sets one directly, and the choice is stored in `localStorage`.
 
-The top bar holds the tabs, a `?` button for the key map, a `:` button for the
-command palette, and the theme picker. On projects, `/` focuses the filter.
+The top bar holds the tabs, a search button and field, a `?` button for the key
+map, a `:` button for the command palette, and the theme picker. On projects, `/` focuses the filter.
 `h` `j` `k` `l` move between projects, `Enter` opens the focused project, `O`
 opens it in a new tab, `y` copies its link, `g` and `G` go to the first and
 last, `d` and `u` move half a page, `1` to `6` jump to a tab, and `H`/`L` or

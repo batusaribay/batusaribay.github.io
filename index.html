@@ -17,7 +17,6 @@ try {
 </script>
 <noscript><style>
 .topbar { display: none; }
-.filter-row { display: none; }
 .panel[hidden] { display: block; }
 .panel + .panel { margin-top: 2.5rem; }
 .panel::before {
@@ -36,6 +35,11 @@ try {
 <body>
 <h1 class="sr-only">Batu Saribay</h1>
 <div class="topbar">
+  <div class="search-box" id="search-box" hidden>
+    <span class="search-prompt" aria-hidden="true">/</span>
+    <label class="sr-only" for="project-filter">Filter projects</label>
+    <input class="search-input" id="project-filter" type="search" autocomplete="off" spellcheck="false">
+  </div>
   <div class="tabs" role="tablist" aria-label="Categories">
     <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" tabindex="0" data-tab="projects">projects</button>
     <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
@@ -45,15 +49,22 @@ try {
     <button class="tab" role="tab" id="tab-crypto" aria-controls="panel-crypto" aria-selected="false" tabindex="-1" data-tab="crypto">crypto</button>
   </div>
   <div class="controls">
+    <button type="button" class="control" id="filter-toggle" title="Filter (/)" aria-label="Filter projects" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M10.2 10.2 13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+    </button>
     <button type="button" class="control" id="help-button" title="Keys (?)" aria-label="Show keys">?</button>
     <button type="button" class="control" id="command-button" title="Command (:)" aria-label="Command palette">:</button>
     <details class="theme-picker" id="theme-picker">
       <summary class="control theme-current" id="theme-current" aria-label="Theme: everforest" title="Theme: everforest">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-          <rect x="2" y="2" width="5" height="5" fill="currentColor"/>
-          <rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <rect x="9" y="9" width="5" height="5" fill="currentColor"/>
+          <path d="M8 1.8a6.2 6.2 0 1 0 0 12.4c.7 0 1.2-.5 1.2-1.2 0-.5-.3-.8-.3-1.2 0-.7.6-1.2 1.3-1.2h1.1c1.7 0 3.1-1.4 3.1-3.1C14.4 4 11.5 1.8 8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+          <circle cx="5.1" cy="5.2" r=".8" fill="currentColor"/>
+          <circle cx="8.1" cy="4.2" r=".8" fill="currentColor"/>
+          <circle cx="10.7" cy="5.9" r=".8" fill="currentColor"/>
+          <circle cx="5.4" cy="8.4" r=".8" fill="currentColor"/>
         </svg>
       </summary>
       <div class="theme-options">
@@ -66,15 +77,6 @@ try {
 </div>
 <main>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects">
-    <div class="filter-row">
-      <button type="button" class="control filter-toggle" id="filter-toggle" aria-label="Filter projects" aria-expanded="false" title="Filter (/)">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-          <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M10.2 10.2 13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        </svg>
-      </button>
-      <input class="filter-input" id="project-filter" type="search" aria-label="Filter projects" autocomplete="off" spellcheck="false" hidden>
-    </div>
     <div class="grid">
       <article class="card" data-name="calc">
         <h3><a href="https://github.com/batusaribay/calc">calc</a></h3>
@@ -130,29 +132,7 @@ try {
     <p class="filter-empty" id="filter-empty" hidden>no matches</p>
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
-    <pre class="doc" tabindex="0">Coding:
-* English
-* Rust
-* CLI
-* Cross-platform: macOS, Linux, Windows
-* JSON supported
-* Git configured
-* MIT license
-* Config path: ~/.config/{name}/config.toml
-* Add script to the path
-* Running the program with no argument prints help
-* Projects path ~/Projects/
-* Scipts path ~/Work/scripts/
-* Color: terminal palette, ANSI attributes only. Help output: plain, no color, no attributes.
-* Perfect, secure, privacy-focused, fast, minimal, compact, predictable, scriptable, automatable, composable, stable, non-interactive, generic, lightweight, universal, structured, reliable, precise, remote-friendly, reproducible, agent-friendly, keyboard-focused
-* Descriptions: &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;
-* Must work piped, must exit with meaningful codes
-* Use the domain&#39;s standard vocabulary for deliverables
-* README follows `README.template.md`: fixed section order, no extra sections
-* Comments only when essential
-* Prefer the simplest design that satisfies constraints. Reject unnecessary dependencies and abstractions.
-
-Replies:
+    <pre class="doc" tabindex="0">Replies:
 * English
 * Plain text
 * No emojis
@@ -163,22 +143,44 @@ Replies:
 * Sources last, only when facts are cited
 * Do not assume I am correct
 * Non-repetitive
+
+Defaults:
+* Rust, CLI, cross-platform: Linux, macOS, Windows
+* Keyboard-first: every action reachable without a mouse
+* JSON output for machine-readable commands
+* MIT license
+* Config: `~/.config/{name}/config.toml`, `%APPDATA%\{name}\config.toml` on
+  Windows
+* Installable binary or script on PATH
+* Projects in `~/Projects/`, reusable scripts in `~/Work/scripts/`
+* No arguments prints help for command-driven tools
+* Data commands work piped; audio, TUI, and daemon commands may own the
+  terminal
+* Stdout for data, stderr for diagnostics
+* Exit codes: 0 success, 1 runtime failure, 2 usage error
+* Color: terminal palette, ANSI attributes only, auto/always/never; help is
+  plain
+* Cargo description: &quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;
+* README follows `README.template.md`: use the sections that apply, keep the
+  order, add nothing else
+* Comments only where the code cannot explain itself
+* Reject dependencies and abstractions the requirement does not need
 </pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
     <pre class="doc" tabindex="0"># {name}
 
-&quot;A Rust CLI for &lt;purpose&gt;&quot; or &quot;A Rust CLI to &lt;action&gt;&quot;.
+A Rust CLI to &lt;action&gt; or A rust CLI for &lt;purpose&gt;
 
 ![{name} in a terminal](preview.png or maybe demo.gif)
 
 ## Why this exists
 
-...
+Problem, audience, what this replaces. One paragraph.
 
 ## How it works
 
-...
+Architecture
 
 ## Usage
 
@@ -199,17 +201,19 @@ Examples
 
 ## Notes
 
-(write only about the essential things)
+Only what the reader cannot infer.
 
 ## Config
 
-Optional. Reads `~/.config/{name}/config.toml` if present. Flags override the file; defaults apply otherwise.
+Optional. Reads ``~/.config/{name}/config.toml`` if present. On Windows,
+``APPDATA%\{name}\config.toml``. Flags override the file; defaults apply
+otherwise.
 
 ```toml
-default content of config.toml
+default content
 ```
 
-## Install
+## Installation
 
 **Requirements:** Rust &lt;rust-version&gt;+ and `git`.
 
@@ -347,6 +351,12 @@ const activate = (name, options = {}) => {
   for (const panel of panels) {
     panel.hidden = panel.id !== `panel-${tab.dataset.tab}`;
   }
+  if (tab.dataset.tab !== "projects" && !searchBox.hidden) {
+    filterInput.value = "";
+    applyFilter();
+    searchBox.hidden = true;
+    filterToggle.setAttribute("aria-expanded", "false");
+  }
   if (focus) tab.focus();
   if (scroll) window.scrollTo(0, 0);
   tab.scrollIntoView({ inline: "center", block: "nearest" });
@@ -363,6 +373,7 @@ const stepTab = (delta) => {
   activate(tabs[next].dataset.tab, { focus: true });
 };
 
+const searchBox = document.getElementById("search-box");
 const filterInput = document.getElementById("project-filter");
 const filterToggle = document.getElementById("filter-toggle");
 const filterEmpty = document.getElementById("filter-empty");
@@ -380,23 +391,29 @@ const applyFilter = () => {
 };
 
 const openFilter = () => {
-  filterInput.hidden = false;
+  searchBox.hidden = false;
   filterToggle.setAttribute("aria-expanded", "true");
+  activate("projects", { scroll: false });
   filterInput.focus();
+  filterInput.select();
 };
 
 const closeFilter = () => {
   if (filterInput.value.trim() === "") {
-    filterInput.hidden = true;
+    searchBox.hidden = true;
     filterToggle.setAttribute("aria-expanded", "false");
   }
 };
 
 filterToggle.addEventListener("click", () => {
-  if (filterInput.hidden) {
+  if (searchBox.hidden) {
     openFilter();
   } else {
-    filterInput.focus();
+    filterInput.value = "";
+    applyFilter();
+    searchBox.hidden = true;
+    filterToggle.setAttribute("aria-expanded", "false");
+    filterInput.blur();
   }
 });
 

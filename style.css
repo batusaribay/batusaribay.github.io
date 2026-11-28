@@ -92,17 +92,19 @@ body {
   gap: 0.35rem;
 }
 .control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--fg);
   font: inherit;
   font-size: 0.9rem;
-  cursor: pointer;
-}
-.control {
-  min-width: 2rem;
-  padding: 0.35rem 0;
   text-align: center;
+  cursor: pointer;
 }
 .control:hover {
   color: var(--bright);
@@ -111,13 +113,7 @@ body {
 .theme-picker { position: relative; flex: 0 0 auto; }
 .theme-picker > summary { list-style: none; }
 .theme-picker > summary::-webkit-details-marker { display: none; }
-.theme-current {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2rem;
-  padding: 0.35rem 0;
-}
+.theme-current { width: 2rem; height: 2rem; }
 .theme-current svg { width: 1rem; height: 1rem; }
 .theme-options {
   position: absolute;
@@ -152,24 +148,17 @@ body {
   color: var(--bright);
 }
 .panel { padding-top: 1.5rem; }
-.filter-row {
+.search-box {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-.filter-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-}
-.filter-input {
   flex: 0 1 16rem;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.search-prompt { color: var(--muted); }
+.search-input {
+  flex: 1 1 auto;
   width: auto;
-  max-width: 16rem;
   padding: 0.2rem 0;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -178,8 +167,7 @@ body {
   font: inherit;
   font-size: 0.95rem;
 }
-.filter-input::placeholder { color: var(--muted); }
-.filter-input:focus {
+.search-input:focus {
   outline: none;
   border-bottom-color: var(--fg);
 }
@@ -348,20 +336,16 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
     margin-left: auto;
   }
   .tab { padding: 0.5rem 0.6rem; }
-  .control {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0.4rem 0;
-  }
+  .control,
   .theme-current {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0.4rem 0;
+    width: 2.75rem;
+    height: 2.75rem;
   }
-  .filter-toggle {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
+  .search-box {
+    flex: 1 1 100%;
+    order: 0;
   }
+  .search-input { font-size: 1rem; }
   .theme-options {
     min-width: 10rem;
   }
@@ -374,5 +358,5 @@ body:not(:has(.card:focus-within)) .card h3 a:hover { text-decoration: underline
     width: calc(100vw - 1rem);
     max-height: calc(100dvh - 1rem);
   }
-  .filter-input { flex: 1 1 auto; max-width: none; font-size: 1rem; }
+
 }
