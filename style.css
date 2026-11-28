@@ -195,6 +195,7 @@ body {
 .kv a {
   color: var(--fg);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 .kv a:hover { color: var(--bright); }
 .kv code {

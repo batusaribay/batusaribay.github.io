@@ -17,8 +17,8 @@ without a server or a framework.
 `content/readme-template.md`. The output is `index.html` and `style.css`, with
 no framework and no runtime dependencies.
 
-The page is a tabbed terminal: four categories (projects, agent guidelines,
-readme template, contact), one visible at a time, with a top bar that stays at
+The page is a tabbed terminal: four categories (projects, contact, agent
+guidelines, readme template), one visible at a time, with a top bar that stays at
 the top while scrolling. Tabs update the URL hash, so
 a category can be linked directly. Without JavaScript the tabs hide and all
 categories stack.
