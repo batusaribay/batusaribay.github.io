@@ -7,6 +7,7 @@
 // owns them, so Cargo.toml stays the source of truth.
 
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -60,6 +61,13 @@ const ENTITIES = {
 
 function escape(value) {
   return value.replace(/[&<>"']/g, (character) => ENTITIES[character]);
+}
+
+function assetVersion(name) {
+  return createHash("sha256")
+    .update(readFileSync(join(ROOT, name)))
+    .digest("hex")
+    .slice(0, 8);
 }
 
 function loadProfile() {
@@ -209,6 +217,16 @@ async function main() {
   const setup = readFileSync(join(ROOT, "content", "setup.md"), "utf8");
 
   let document = template;
+  const styleVersion = assetVersion("style.css");
+  const iconVersion = assetVersion("favicon.png");
+  const touchVersion = assetVersion("apple-touch-icon.png");
+  document = replaceAll(document, 'href="style.css"', `href="style.css?v=${styleVersion}"`);
+  document = replaceAll(document, 'href="favicon.png"', `href="favicon.png?v=${iconVersion}"`);
+  document = replaceAll(
+    document,
+    'href="apple-touch-icon.png"',
+    `href="apple-touch-icon.png?v=${touchVersion}"`,
+  );
   document = replaceAll(
     document,
     "{{PROJECTS}}",
