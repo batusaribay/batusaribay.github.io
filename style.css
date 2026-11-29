@@ -218,7 +218,7 @@ body {
 }
 .kv {
   display: grid;
-  grid-template-columns: 9rem 1fr;
+  grid-template-columns: 12rem 1fr;
   gap: 1rem;
   margin: 0;
 }
@@ -239,7 +239,6 @@ body {
   gap: 0.35rem;
   max-width: 60ch;
 }
-.setup .kv { grid-template-columns: max-content 1fr; }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
@@ -401,7 +400,7 @@ body {
     min-height: 2.75rem;
     font-size: 1rem;
   }
-  .kv { grid-template-columns: 7rem 1fr; gap: 0.75rem; }
+  .kv { grid-template-columns: 8rem 1fr; gap: 0.75rem; }
   .search-result {
     grid-template-columns: 1fr;
     gap: 0.05rem;
