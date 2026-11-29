@@ -139,6 +139,23 @@ function info(profile) {
   return `    <p class="kv"><span class="key">email</span>${value}</p>`;
 }
 
+function setupRows(text) {
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const separator = line.indexOf(":");
+      if (separator < 0) {
+        return `    <p class="kv"><span class="key"></span>${escape(line)}</p>`;
+      }
+      const key = line.slice(0, separator).trim();
+      const value = line.slice(separator + 1).trim();
+      return `    <p class="kv"><span class="key">${escape(key)}</span>${escape(value)}</p>`;
+    })
+    .join("\n");
+}
+
 function crypto(profile) {
   const xmr = profile.xmr?.trim() ?? "";
   const value = xmr ? `<code>${escape(xmr)}</code>` : "not set";
@@ -202,7 +219,7 @@ async function main() {
   document = replaceAll(document, "{{SOCIALS}}", socials(profile));
   document = replaceAll(document, "{{AGENTS}}", escape(agents));
   document = replaceAll(document, "{{README_TEMPLATE}}", escape(readmeTemplate));
-  document = replaceAll(document, "{{SETUP}}", escape(setup));
+  document = replaceAll(document, "{{SETUP}}", setupRows(setup));
 
   mkdirSync(args.out, { recursive: true });
   const index = join(args.out, "index.html");

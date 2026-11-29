@@ -17,7 +17,7 @@ without a server or a framework.
 and `content/setup.md`. The output is `index.html`, `style.css`, and the icon
 files, with no framework and no runtime dependencies.
 
-The page is a tabbed terminal: five categories (info, projects, setup, agent
+The page is a tabbed terminal: five categories (info, projects, my setup, agent
 guidelines, readme template), one visible at a time, with a top bar that stays at
 the top while scrolling. Tabs update the URL hash, so
 a category can be linked directly. Without JavaScript the tabs hide and all
