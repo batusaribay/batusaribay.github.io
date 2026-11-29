@@ -16,11 +16,12 @@ CLI Dev:
 * --pager pages via less
 * --editor opens output in $EDITOR
 * --slow prints at 1200 chars/min
-* Installed on PATH
+* Install on PATH, reinstall after changes
+* Commit and push changes after finishing
 * Projects in ~/Projects/; scripts in ~/Work/scripts/
 * Works when piped
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
-* Color: terminal palette, ANSI attributes only, help is plain
+* Color: terminal palette, ANSI attributes only, help is plain and has no examples section
 * Cargo description: "A Rust CLI to <action>" or "A Rust CLI for <purpose>"
 * README follows README.template.md
 * Comments only where code cannot explain itself
