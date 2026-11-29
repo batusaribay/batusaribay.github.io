@@ -40,6 +40,7 @@ try {
   <div class="tabs" role="tablist" aria-label="Categories">
     <button class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
     <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
+    <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1" data-tab="setup">setup</button>
     <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
     <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
   </div>
@@ -138,6 +139,18 @@ try {
       </article>
     </div>
   </section>
+  <section class="panel" role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" data-label="setup" hidden>
+    <pre class="doc" tabindex="0">OS: Omarchy
+Theme: Everforest
+Opacity: Glassy
+Terminal Emulator: Foot
+Terminal Multiplexer: Tmux
+Text Editor: Neovim (LazyVim)
+Harness: OpenCode (Go plan)
+Model: DeepSeek V4.1 Flash 1017
+
+</pre>
+  </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
     <pre class="doc" tabindex="0">Replies:
 * English, plain text, no emojis, no em/en dashes.
@@ -154,8 +167,9 @@ CLI Dev:
 * JSON
 * MIT license
 * Config: ~/.config/{name}/config.toml, %APPDATA%\{name}\config.toml
-* Long output is paged, --no-pager to disable
-* --cpm reads at 1200 chars/min; --cpm N sets speed
+* --pager pages via less
+* --editor opens output in $EDITOR
+* --slow prints at 1200 chars/min
 * Installed on PATH
 * Projects in ~/Projects/; scripts in ~/Work/scripts/
 * Works when piped
@@ -248,7 +262,7 @@ This project is licensed under the [MIT License](LICENSE).
   ↑ ↓        scroll
   ← →        switch tabs
   H L        previous or next tab
-  1-4        jump to a tab
+  1-5        jump to a tab
 
 page
   ?          this help

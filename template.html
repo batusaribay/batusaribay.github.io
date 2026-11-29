@@ -40,6 +40,7 @@ try {
   <div class="tabs" role="tablist" aria-label="Categories">
     <button class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
     <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
+    <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1" data-tab="setup">setup</button>
     <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
     <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
   </div>
@@ -86,6 +87,9 @@ try {
 {{PROJECTS}}
     </div>
   </section>
+  <section class="panel" role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" data-label="setup" hidden>
+    <pre class="doc" tabindex="0">{{SETUP}}</pre>
+  </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
     <pre class="doc" tabindex="0">{{AGENTS}}</pre>
   </section>
@@ -111,7 +115,7 @@ try {
   ↑ ↓        scroll
   ← →        switch tabs
   H L        previous or next tab
-  1-4        jump to a tab
+  1-5        jump to a tab
 
 page
   ?          this help

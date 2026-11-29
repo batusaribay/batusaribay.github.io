@@ -13,11 +13,11 @@ without a server or a framework.
 
 `build.mjs` reads `data/profile.json`, fetches each project's `Cargo.toml` from
 `raw.githubusercontent.com`, and uses its package description. It fills
-`template.html` and inlines `content/agents.md` and
-`content/readme-template.md`. The output is `index.html`, `style.css`, and the
-icon files, with no framework and no runtime dependencies.
+`template.html` and inlines `content/agents.md`, `content/readme-template.md`,
+and `content/setup.md`. The output is `index.html`, `style.css`, and the icon
+files, with no framework and no runtime dependencies.
 
-The page is a tabbed terminal: four categories (info, projects, agent
+The page is a tabbed terminal: five categories (info, projects, setup, agent
 guidelines, readme template), one visible at a time, with a top bar that stays at
 the top while scrolling. Tabs update the URL hash, so
 a category can be linked directly. Without JavaScript the tabs hide and all
@@ -42,7 +42,7 @@ The top bar holds the tabs, a search button, a `?` button for the key map, a
 `h` `j` `k` `l` move between projects, `Enter` opens the focused project, `O`
 opens it in a new tab, `y` copies its link, and `Y` copies everything on the
 current tab, `g` and `G` go to the first and last, `d` and `u` move half a
-page, `1` to `4` jump to a tab, and `H`/`L` or the left and right arrows switch
+page, `1` to `5` jump to a tab, and `H`/`L` or the left and right arrows switch
 tabs. On the guidelines and template tabs, `j`, `k`, and the arrows scroll the
 document box. `?` shows all keys at any time.
 
@@ -76,7 +76,8 @@ copy.
 * Project descriptions come from each repository's `Cargo.toml`. The build
   needs network access and fails when a description is missing.
 * A new preview filename goes in `PREVIEW` in `build.mjs`.
-* The docs are `content/agents.md` and `content/readme-template.md`.
+* The docs are `content/agents.md`, `content/readme-template.md`, and
+  `content/setup.md`.
   `scripts/sync-mds.sh` copies them from `SOURCE_DIR`, rebuilds, commits, and
   pushes.
 * Preview images keep their own colors: dark background, green `$` prompt,

@@ -13,8 +13,9 @@ CLI Dev:
 * JSON
 * MIT license
 * Config: ~/.config/{name}/config.toml, %APPDATA%\{name}\config.toml
-* Long output is paged, --no-pager to disable
-* --cpm reads at 1200 chars/min; --cpm N sets speed
+* --pager pages via less
+* --editor opens output in $EDITOR
+* --slow prints at 1200 chars/min
 * Installed on PATH
 * Projects in ~/Projects/; scripts in ~/Work/scripts/
 * Works when piped

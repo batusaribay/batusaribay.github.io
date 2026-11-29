@@ -189,6 +189,7 @@ async function main() {
     join(ROOT, "content", "readme-template.md"),
     "utf8",
   );
+  const setup = readFileSync(join(ROOT, "content", "setup.md"), "utf8");
 
   let document = template;
   document = replaceAll(
@@ -201,6 +202,7 @@ async function main() {
   document = replaceAll(document, "{{SOCIALS}}", socials(profile));
   document = replaceAll(document, "{{AGENTS}}", escape(agents));
   document = replaceAll(document, "{{README_TEMPLATE}}", escape(readmeTemplate));
+  document = replaceAll(document, "{{SETUP}}", escape(setup));
 
   mkdirSync(args.out, { recursive: true });
   const index = join(args.out, "index.html");
