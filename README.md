@@ -14,8 +14,8 @@ without a server or a framework.
 `build.mjs` reads `data/profile.json`, fetches each project's `Cargo.toml` from
 `raw.githubusercontent.com`, and uses its package description. It fills
 `template.html` and inlines `content/agents.md` and
-`content/readme-template.md`. The output is `index.html` and `style.css`, with
-no framework and no runtime dependencies.
+`content/readme-template.md`. The output is `index.html`, `style.css`, and the
+icon files, with no framework and no runtime dependencies.
 
 The page is a tabbed terminal: four categories (info, projects, agent
 guidelines, readme template), one visible at a time, with a top bar that stays at

@@ -16,6 +16,7 @@ const NAME = /^[A-Za-z0-9_.-]+$/;
 const PREVIEW = { "saturn-art": "demo.gif" };
 const DEFAULT_PREVIEW = "preview.png";
 const TIMEOUT_MS = 15_000;
+const ASSETS = ["style.css", "favicon.png", "apple-touch-icon.png"];
 
 const USAGE = `Usage: node build.mjs [--out <DIR>]
 
@@ -205,10 +206,10 @@ async function main() {
   const index = join(args.out, "index.html");
   writeFileSync(index, document);
 
-  const styleSource = join(ROOT, "style.css");
-  const styleTarget = join(args.out, "style.css");
-  if (resolve(styleSource) !== resolve(styleTarget)) {
-    copyFileSync(styleSource, styleTarget);
+  for (const asset of ASSETS) {
+    const source = join(ROOT, asset);
+    const target = join(args.out, asset);
+    if (resolve(source) !== resolve(target)) copyFileSync(source, target);
   }
 
   console.log(`generated ${index} (${projects.length} projects)`);
