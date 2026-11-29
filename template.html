@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Batu Saribay: info, projects, my setup, agent guidelines, and README template.">
+<meta name="description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
 <title>Batu Saribay</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -40,7 +40,6 @@ try {
   <div class="tabs" role="tablist" aria-label="Categories">
     <button class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
     <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
-    <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1" data-tab="setup">my setup</button>
     <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
     <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
   </div>
@@ -81,15 +80,14 @@ try {
 {{INFO}}
 {{SOCIALS}}
 {{CRYPTO}}
+    <h2 class="section-label">my setup</h2>
+    <div class="setup">
+{{SETUP}}
+    </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects" hidden>
     <div class="grid">
 {{PROJECTS}}
-    </div>
-  </section>
-  <section class="panel" role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" data-label="my setup" hidden>
-    <div class="setup">
-{{SETUP}}
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
@@ -117,7 +115,7 @@ try {
   ↑ ↓        scroll
   ← →        switch tabs
   H L        previous or next tab
-  1-5        jump to a tab
+  1-4        jump to a tab
 
 page
   ?          this help
@@ -578,7 +576,8 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const initial = location.hash.slice(1) === "contact" ? "info" : location.hash.slice(1);
+const initialHash = location.hash.slice(1);
+const initial = ["contact", "setup"].includes(initialHash) ? "info" : initialHash;
 activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "info", { scroll: false });
 </script>
 </body>

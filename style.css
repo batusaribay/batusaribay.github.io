@@ -6,6 +6,7 @@
   --bright: #ffffff;
   --line: #222222;
   --line-hover: #6e6e6e;
+  --doc-offset: 7.5rem;
 }
 html[data-theme="everforest"] {
   --bg: #2d353b;
@@ -287,8 +288,8 @@ body {
 .doc {
   margin: 0;
   padding: 1rem 1.1rem;
-  max-height: calc(100vh - 12rem);
-  max-height: calc(100dvh - 12rem);
+  height: calc(100vh - var(--doc-offset));
+  height: calc(100dvh - var(--doc-offset));
   overflow: auto;
   border: 1px solid var(--line);
   color: var(--muted);
@@ -375,6 +376,7 @@ body {
 }
 ::selection { background: var(--fg); color: var(--bg); }
 @media (max-width: 34rem) {
+  :root { --doc-offset: 10rem; }
   body { padding: 0 1rem 2rem; }
   .topbar {
     flex-wrap: wrap;

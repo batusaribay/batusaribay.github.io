@@ -17,11 +17,11 @@ without a server or a framework.
 and `content/setup.md`. The output is `index.html`, `style.css`, and the icon
 files, with no framework and no runtime dependencies.
 
-The page is a tabbed terminal: five categories (info, projects, my setup, agent
-guidelines, readme template), one visible at a time, with a top bar that stays at
-the top while scrolling. Tabs update the URL hash, so
-a category can be linked directly. Without JavaScript the tabs hide and all
-categories stack.
+The page is a tabbed terminal: four categories (info, projects, agent guidelines,
+readme template), one visible at a time, with a top bar that stays at the top
+while scrolling. My setup sits under the contact block on the info tab. Tabs
+update the URL hash, so a category can be linked directly. Without JavaScript
+the tabs hide and all categories stack.
 
 Previews are the images each repository keeps at the top of its README:
 `preview.png` by default, `demo.gif` for `saturn-art`. They are loaded from
@@ -42,7 +42,7 @@ The top bar holds the tabs, a search button, a `?` button for the key map, a
 `h` `j` `k` `l` move between projects, `Enter` opens the focused project, `O`
 opens it in a new tab, `y` copies its link, and `Y` copies everything on the
 current tab, `g` and `G` go to the first and last, `d` and `u` move half a
-page, `1` to `5` jump to a tab, and `H`/`L` or the left and right arrows switch
+page, `1` to `4` jump to a tab, and `H`/`L` or the left and right arrows switch
 tabs. On the guidelines and template tabs, `j`, `k`, and the arrows scroll the
 document box. `?` shows all keys at any time.
 
