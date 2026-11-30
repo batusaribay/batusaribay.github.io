@@ -80,7 +80,7 @@ copy.
   `content/setup.md`.
   `scripts/sync-mds.sh` copies them from `SOURCE_DIR`, rebuilds, commits, and
   pushes.
-* Preview images keep their own colors: dark background, gray `$` prompt,
+* Preview images keep their own colors: dark background, green `$` prompt,
   white and gray text. The site does not tint them.
 * The look is character based: monospace type, box-drawing panel borders with
   the project name on the top edge, square corners, no icons.
