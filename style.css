@@ -1,4 +1,5 @@
-:root {
+:root,
+html[data-theme="vantablack"] {
   color-scheme: dark;
   --bg: #000000;
   --fg: #e6e6e6;

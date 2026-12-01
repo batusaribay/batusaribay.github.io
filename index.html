@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="style.css?v=f3f3453d">
 <script>
 try {
-  const stored = localStorage.getItem("theme");
-  if (["black", "everforest", "solitude", "tokyo-night", "white"].includes(stored)) {
+  let stored = localStorage.getItem("theme");
+  if (stored === "black") stored = "vantablack";
+  if (["vantablack", "everforest", "solitude", "tokyo-night", "white"].includes(stored)) {
     document.documentElement.dataset.theme = stored;
   }
 } catch (error) {}
@@ -63,7 +64,7 @@ try {
         </svg>
       </summary>
       <div class="theme-options">
-        <button type="button" data-theme-option="black">black</button>
+        <button type="button" data-theme-option="vantablack">vantablack</button>
         <button type="button" data-theme-option="everforest">everforest</button>
         <button type="button" data-theme-option="solitude">solitude</button>
         <button type="button" data-theme-option="tokyo-night">tokyo-night</button>
@@ -307,7 +308,7 @@ commands
 </dialog>
 <div class="toast" id="toast" hidden></div>
 <script>
-const themes = ["black", "everforest", "solitude", "tokyo-night", "white"];
+const themes = ["vantablack", "everforest", "solitude", "tokyo-night", "white"];
 const root = document.documentElement;
 const themePicker = document.getElementById("theme-picker");
 const themeCurrent = document.getElementById("theme-current");
