@@ -1,6 +1,5 @@
 OS: Omarchy
 Theme: Everforest
-Opacity: Glassy
 Terminal Emulator: Foot
 Terminal Multiplexer: Tmux
 Text Editor: Neovim (LazyVim)

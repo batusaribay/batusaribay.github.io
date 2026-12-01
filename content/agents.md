@@ -21,7 +21,7 @@ CLI Dev:
 * Projects in ~/Projects/; scripts in ~/Work/scripts/
 * Works when piped
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
-* Color: terminal palette, ANSI attributes only, help is plain and has no examples section
+* Color: terminals ANSI palette, help is plain and has no examples section
 * Cargo description: "A Rust CLI to <action>" or "A Rust CLI for <purpose>"
 * README follows README.template.md
 * Comments only where code cannot explain itself
