@@ -21,7 +21,6 @@
   ],
   "projects": [
     "calc",
-    "deepseek-chat",
     "dictionary",
     "email",
     "music-player",
