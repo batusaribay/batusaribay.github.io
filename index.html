@@ -93,6 +93,8 @@ try {
     <p class="kv"><span class="key">Text Editor</span>Neovim (LazyVim)</p>
     <p class="kv"><span class="key">Harness</span>OpenCode (Go plan)</p>
     <p class="kv"><span class="key">Model</span>DeepSeek V4.1 Flash 1017</p>
+    <p class="kv"><span class="key">Storage</span>Dropbox</p>
+    <p class="kv"><span class="key">Password Manager</span>Bitwarden</p>
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects" hidden>
@@ -160,22 +162,30 @@ CLI Dev:
 * JSON
 * MIT license
 * Config: ~/.config/{name}/config.toml, %APPDATA%\{name}\config.toml
-* --pager pages via less
-* --editor opens output in $EDITOR
+* --pager pages via $PAGER, or less when unset
 * --slow prints at 1200 chars/min
+* Auto-bump versions using semantic versioning
 * Install on PATH, reinstall after changes
 * Commit and push changes after finishing
-* Projects in ~/Projects/; scripts in ~/Work/scripts/
+* Projects in ~/Projects/; scripts in ~/Work/
 * Works when piped
 * Exit codes: 0 success, 1 runtime failure, 2 usage error
 * Color: terminals ANSI palette, help is plain and has no examples section
 * Cargo description: &quot;A Rust CLI to &lt;action&gt;&quot; or &quot;A Rust CLI for &lt;purpose&gt;&quot;
 * README follows README.template.md
-* Comments only where code cannot explain itself
+* Less comments
 * No unnecessary dependencies
 * Wrap prose to terminal width
 
 Web Dev:
+* Programming Language: HTML, CSS, (JS if required)
+* Automation: GitHub Actions
+* Hosting: GitHub Pages
+* Works on mobile and PC
+* Themes: Everforest (default), Vantablack, Solitude
+* Languages: English, Russian, Turkish
+* Keybindings: Neovim defaults
+* Style: TUI, monospace, sharp corners
 </pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
