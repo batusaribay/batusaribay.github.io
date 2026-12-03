@@ -1,6 +1,7 @@
 OS: Omarchy
 Screensaver: Block-art Tux
 Theme: Everforest (Glassy)
+Keyboard Sounds: OmaThock (Cherry MX Black)
 Web Browser: Chromium
 Terminal Emulator: Foot
 Terminal Multiplexer: Tmux
