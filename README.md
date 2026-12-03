@@ -32,7 +32,7 @@ The workflow builds the site and deploys `_site` to GitHub Pages on every push,
 on demand, and daily at 06:30 UTC. The build needs network access for the
 `Cargo.toml` descriptions.
 
-The page has four themes: everforest, flexoki light, solitude, and vantablack.
+The page has four themes: flexoki light, solitude, everforest, and vantablack.
 With no saved choice it follows the system color scheme, using solitude for a
 dark system and flexoki light for a light one, and it changes when the system
 does. `t` cycles forward, `T` cycles back, the theme picker in the top bar sets
