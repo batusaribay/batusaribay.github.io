@@ -5,6 +5,7 @@ Replies:
 * Explain the why, not just the what.
 * Correct me when I'm wrong.
 * Sources last, linked only, when facts are cited.
+* Single paragraph
 
 CLI Dev:
 * Rust
@@ -26,7 +27,7 @@ CLI Dev:
 * README follows README.template.md
 * Less comments
 * No unnecessary dependencies
-* Wrap prose to terminal width
+* Reflow prose to terminal width; 80 columns when not a TTY
 
 Web Dev:
 * Programming Language: HTML, CSS, (JS if required)
