@@ -1,8 +1,8 @@
-# {name}
+# <name>
 
-A Rust CLI to <action> or A rust CLI for <purpose>
+A Rust CLI to <action> or A Rust CLI for <purpose>
 
-![{name} in a terminal](preview.png or maybe demo.gif)
+![<name> in a terminal](preview.png), use demo.gif for animated tools.
 
 ## Why this exists
 
@@ -15,7 +15,7 @@ Architecture
 ## Usage
 
 ```text
-{name} [OPTIONS] <COMMAND>
+<name> [OPTIONS] <COMMAND>
 
 Commands:
   ...     ...
@@ -45,7 +45,7 @@ default config content
 
 ## Installation
 
-**Requirements:** Rust <rust-version>+ and `git`.
+**Requirements:** Rust, git, and external binaries.
 
 ```bash
 cargo install --git https://github.com/<username>/<repository-name>.git --locked

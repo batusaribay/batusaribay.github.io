@@ -87,6 +87,7 @@ try {
     <h2 class="section-label">my setup</h2>
     <div class="setup">
     <p class="kv"><span class="key">OS</span>Omarchy</p>
+    <p class="kv"><span class="key">Screensaver</span>Block-art Tux</p>
     <p class="kv"><span class="key">Theme</span>Everforest (Glassy)</p>
     <p class="kv"><span class="key">Web Browser</span>Chromium</p>
     <p class="kv"><span class="key">Terminal Emulator</span>Foot</p>
@@ -96,6 +97,7 @@ try {
     <p class="kv"><span class="key">Model</span>DeepSeek V4.1 Flash 1017</p>
     <p class="kv"><span class="key">Storage</span>Dropbox</p>
     <p class="kv"><span class="key">Password Manager</span>Bitwarden</p>
+    <p class="kv"><span class="key">Security Tools</span>BlackArch repository</p>
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects" hidden>
@@ -178,12 +180,14 @@ CLI Dev:
 * Less comments
 * No unnecessary dependencies
 * Reflow prose to terminal width; 80 columns when not a TTY
+* Update preview.png or demo.gif when the visible output changes
+* CI checks every push, Ubuntu first; add macOS and Windows once Linux is green
 
 Web Dev:
 * Programming Language: HTML, CSS, (JS if required)
 * Automation: GitHub Actions
 * Hosting: GitHub Pages
-* Works on mobile and PC
+* Platform: mobile and PC
 * Themes: Everforest (default), Flexoki Light, Solitude, Vantablack
 * Languages: English, Russian, Turkish
 * Keybindings: Neovim defaults
@@ -191,11 +195,11 @@ Web Dev:
 </pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
-    <pre class="doc" tabindex="0"># {name}
+    <pre class="doc" tabindex="0"># &lt;name&gt;
 
-A Rust CLI to &lt;action&gt; or A rust CLI for &lt;purpose&gt;
+A Rust CLI to &lt;action&gt; or A Rust CLI for &lt;purpose&gt;
 
-![{name} in a terminal](preview.png or maybe demo.gif)
+![&lt;name&gt; in a terminal](preview.png), use demo.gif for animated tools.
 
 ## Why this exists
 
@@ -208,7 +212,7 @@ Architecture
 ## Usage
 
 ```text
-{name} [OPTIONS] &lt;COMMAND&gt;
+&lt;name&gt; [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
   ...     ...
@@ -238,7 +242,7 @@ default config content
 
 ## Installation
 
-**Requirements:** Rust &lt;rust-version&gt;+ and `git`.
+**Requirements:** Rust, git, and external binaries.
 
 ```bash
 cargo install --git https://github.com/&lt;username&gt;/&lt;repository-name&gt;.git --locked

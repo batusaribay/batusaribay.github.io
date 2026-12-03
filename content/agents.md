@@ -28,12 +28,14 @@ CLI Dev:
 * Less comments
 * No unnecessary dependencies
 * Reflow prose to terminal width; 80 columns when not a TTY
+* Update preview.png or demo.gif when the visible output changes
+* CI checks every push, Ubuntu first; add macOS and Windows once Linux is green
 
 Web Dev:
 * Programming Language: HTML, CSS, (JS if required)
 * Automation: GitHub Actions
 * Hosting: GitHub Pages
-* Works on mobile and PC
+* Platform: mobile and PC
 * Themes: Everforest (default), Flexoki Light, Solitude, Vantablack
 * Languages: English, Russian, Turkish
 * Keybindings: Neovim defaults

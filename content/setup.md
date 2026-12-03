@@ -1,4 +1,5 @@
 OS: Omarchy
+Screensaver: Block-art Tux
 Theme: Everforest (Glassy)
 Web Browser: Chromium
 Terminal Emulator: Foot
@@ -8,3 +9,4 @@ Harness: OpenCode (Go plan)
 Model: DeepSeek V4.1 Flash 1017
 Storage: Dropbox
 Password Manager: Bitwarden
+Security Tools: BlackArch repository
