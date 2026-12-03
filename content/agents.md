@@ -1,11 +1,9 @@
 Replies:
-* English, plain text, no emojis, no em/en dashes.
-* Lead with the answer; no preamble, filler, or hedging.
-* Say each thing once.
-* Explain the why, not just the what.
-* Correct me when I'm wrong.
-* Sources last, linked only, when facts are cited.
-* Single paragraph
+* English, plain text, no emojis, no em/en dashes
+* Avoid repetition
+* Explain the why, not just the what
+* Sources last, linked only, when facts are cited
+* Be brief, clear, and direct
 
 CLI Dev:
 * Rust
