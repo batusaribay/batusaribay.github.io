@@ -1,6 +1,5 @@
 OS: Omarchy
-Screensaver: Block-art Tux
-Theme: Everforest (Glassy)
+Theme: Flexoki Light (Glassy)
 Keyboard Sounds: OmaThock (Cherry MX Black)
 Web Browser: Chromium
 Terminal Emulator: Foot
