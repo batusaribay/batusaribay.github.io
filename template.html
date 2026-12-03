@@ -79,11 +79,11 @@ try {
   <section class="panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" data-label="info">
     <h2 class="section-label">goal</h2>
     <p class="goal">I rebuild the software and websites I use so they run in the shell, for me and for anyone who prefers the keyboard. A command is quick, scriptable, and composable, and it works the same locally or over SSH. The same interface is built for agents too.</p>
-    <h2 class="section-label">contact</h2>
+    <h2 class="section-label">links</h2>
 {{INFO}}
 {{SOCIALS}}
 {{CRYPTO}}
-    <h2 class="section-label">my setup</h2>
+    <h2 class="section-label">setup</h2>
     <div class="setup">
 {{SETUP}}
     </div>
@@ -487,6 +487,7 @@ const runCommand = (raw) => {
       }
       return true;
     case "info":
+    case "links":
     case "contact":
       activate("info");
       return true;
@@ -603,7 +604,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const initialHash = location.hash.slice(1);
-const initial = ["contact", "setup"].includes(initialHash) ? "info" : initialHash;
+const initial = ["links", "contact", "setup"].includes(initialHash) ? "info" : initialHash;
 activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "info", { scroll: false });
 </script>
 </body>
