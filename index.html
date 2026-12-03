@@ -8,12 +8,13 @@
 <title>Batu Saribay</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=c63ac194">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6bfbc81c">
-<link rel="stylesheet" href="style.css?v=5d07543f">
+<link rel="stylesheet" href="style.css?v=9e69ab8b">
 <script>
 try {
+  const aliases = { black: "vantablack", white: "flexoki-light", light: "flexoki-light", flexoki: "flexoki-light" };
   let stored = localStorage.getItem("theme");
-  if (stored === "black") stored = "vantablack";
-  if (["vantablack", "everforest", "solitude", "tokyo-night", "white"].includes(stored)) {
+  stored = aliases[stored] ?? stored;
+  if (["everforest", "flexoki-light", "solitude", "vantablack"].includes(stored)) {
     document.documentElement.dataset.theme = stored;
   }
 } catch (error) {}
@@ -64,11 +65,10 @@ try {
         </svg>
       </summary>
       <div class="theme-options">
-        <button type="button" data-theme-option="vantablack">vantablack</button>
         <button type="button" data-theme-option="everforest">everforest</button>
+        <button type="button" data-theme-option="flexoki-light">flexoki light</button>
         <button type="button" data-theme-option="solitude">solitude</button>
-        <button type="button" data-theme-option="tokyo-night">tokyo-night</button>
-        <button type="button" data-theme-option="white">white</button>
+        <button type="button" data-theme-option="vantablack">vantablack</button>
       </div>
     </details>
   </div>
@@ -312,7 +312,15 @@ commands
 </dialog>
 <div class="toast" id="toast" hidden></div>
 <script>
-const themes = ["vantablack", "everforest", "solitude", "tokyo-night", "white"];
+const themes = ["everforest", "flexoki-light", "solitude", "vantablack"];
+const themeAliases = {
+  black: "vantablack",
+  white: "flexoki-light",
+  light: "flexoki-light",
+  flexoki: "flexoki-light",
+  "flexoki light": "flexoki-light",
+};
+const normalizeTheme = (name) => themeAliases[name] ?? name;
 const root = document.documentElement;
 const themePicker = document.getElementById("theme-picker");
 const themeCurrent = document.getElementById("theme-current");
@@ -320,6 +328,7 @@ const themeOptions = Array.from(document.querySelectorAll("[data-theme-option]")
 let theme = themes.includes(root.dataset.theme) ? root.dataset.theme : "everforest";
 
 const applyTheme = (name, persist) => {
+  name = normalizeTheme(name);
   if (!themes.includes(name)) return false;
   theme = name;
   root.dataset.theme = name;

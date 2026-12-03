@@ -32,10 +32,11 @@ The workflow builds the site and deploys `_site` to GitHub Pages on every push,
 on demand, and daily at 06:30 UTC. The build needs network access for the
 `Cargo.toml` descriptions.
 
-The page has five themes: vantablack, everforest, solitude, tokyo-night, and
-white. Everforest is the default, and white is the light theme. `t` cycles
+The page has four themes: everforest, flexoki light, solitude, and vantablack.
+Everforest is the default and flexoki light is the light theme. `t` cycles
 forward, `T` cycles back, the theme picker in the top bar sets one directly, and
-the choice is stored in `localStorage`.
+the choice is stored in `localStorage`. Older names such as `white` and `black`
+are mapped to the nearest theme.
 
 The top bar holds the tabs, a search button, a `?` button for the key map, a
 `:` button for the command palette, and the theme picker. `/` opens the project search.
@@ -84,8 +85,9 @@ copy.
   white and gray text. The site does not tint them.
 * The look is character based: monospace type, box-drawing panel borders with
   the project name on the top edge, square corners, no icons.
-* Theme palettes come from Omarchy's `colors.toml` files, and the theme names
-  match Omarchy's theme directories, including `vantablack`.
+* Theme palettes follow their upstream projects: Everforest, Flexoki Light,
+  Solitude, and Vantablack. Each keeps its own background, foreground, and
+  border colors.
 
 ## License
 

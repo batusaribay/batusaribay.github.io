@@ -1,23 +1,25 @@
 :root,
-html[data-theme="vantablack"] {
-  color-scheme: dark;
-  --bg: #000000;
-  --fg: #e6e6e6;
-  --muted: #8c8c8c;
-  --bright: #ffffff;
-  --line: #222222;
-  --line-hover: #6e6e6e;
-  --doc-offset: 7.5rem;
-}
 html[data-theme="everforest"] {
+  color-scheme: dark;
   --bg: #2d353b;
   --fg: #d3c6aa;
   --muted: #9da9a0;
   --bright: #efebd4;
   --line: #3d484d;
   --line-hover: #7fbbb3;
+  --doc-offset: 7.5rem;
+}
+html[data-theme="flexoki-light"] {
+  color-scheme: light;
+  --bg: #fffcf0;
+  --fg: #282726;
+  --muted: #6f6e69;
+  --bright: #100f0f;
+  --line: #e6e4d9;
+  --line-hover: #b7b5ac;
 }
 html[data-theme="solitude"] {
+  color-scheme: dark;
   --bg: #101315;
   --fg: #cacccc;
   --muted: #8a9297;
@@ -25,21 +27,13 @@ html[data-theme="solitude"] {
   --line: #343d41;
   --line-hover: #798186;
 }
-html[data-theme="tokyo-night"] {
-  --bg: #1a1b26;
-  --fg: #a9b1d6;
-  --muted: #7c85a8;
-  --bright: #c0caf5;
-  --line: #292e42;
-  --line-hover: #7aa2f7;
-}
-html[data-theme="white"] {
-  color-scheme: light;
-  --bg: #ffffff;
-  --fg: #000000;
-  --muted: #6e6e6e;
-  --bright: #000000;
-  --line: #c0c0c0;
+html[data-theme="vantablack"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --fg: #e6e6e6;
+  --muted: #8c8c8c;
+  --bright: #ffffff;
+  --line: #222222;
   --line-hover: #6e6e6e;
 }
 
