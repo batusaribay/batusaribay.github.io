@@ -6,11 +6,11 @@ A Rust CLI to <action> or A Rust CLI for <purpose>
 
 ## Why this exists
 
-Problem, audience, what this replaces. One paragraph.
+The problem it solves in one paragraph.
 
 ## How it works
 
-Architecture
+Architecture. Per paragraph separated by a blank line, no bullets.
 
 ## Usage
 
@@ -31,7 +31,7 @@ Examples
 
 ## Notes
 
-Only what the reader cannot infer.
+Only what the reader cannot infer. Per note separated by a blank line, no bullets.
 
 ## Config
 
@@ -40,7 +40,7 @@ Optional. Reads `~/.config/{name}/config.toml` if present, or
 apply otherwise.
 
 ```toml
-default config content
+default content
 ```
 
 ## Installation

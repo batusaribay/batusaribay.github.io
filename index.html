@@ -94,6 +94,7 @@ try {
     <p class="kv"><span class="key">Terminal Emulator</span>Foot</p>
     <p class="kv"><span class="key">Terminal Multiplexer</span>Tmux</p>
     <p class="kv"><span class="key">Text Editor</span>Neovim (LazyVim)</p>
+    <p class="kv"><span class="key">Image Viewer</span>Chafa</p>
     <p class="kv"><span class="key">Harness</span>OpenCode (Go plan)</p>
     <p class="kv"><span class="key">Model</span>DeepSeek V4.1 Flash 1017</p>
     <p class="kv"><span class="key">Storage</span>Dropbox</p>
@@ -168,7 +169,7 @@ CLI Dev:
 * --pager pages via $PAGER, or less when unset
 * --slow prints at 1200 chars/min
 * Auto-bump versions using semantic versioning
-* Install on PATH, reinstall after changes
+* Install on PATH, reinstall after changes, never copy
 * Commit and push changes after finishing
 * Projects in ~/Projects/; scripts in ~/Work/
 * Works when piped
@@ -202,11 +203,11 @@ A Rust CLI to &lt;action&gt; or A Rust CLI for &lt;purpose&gt;
 
 ## Why this exists
 
-Problem, audience, what this replaces. One paragraph.
+The problem it solves in one paragraph.
 
 ## How it works
 
-Architecture
+Architecture. Per paragraph separated by a blank line, no bullets.
 
 ## Usage
 
@@ -227,7 +228,7 @@ Examples
 
 ## Notes
 
-Only what the reader cannot infer.
+Only what the reader cannot infer. Per note separated by a blank line, no bullets.
 
 ## Config
 
@@ -236,7 +237,7 @@ Optional. Reads `~/.config/{name}/config.toml` if present, or
 apply otherwise.
 
 ```toml
-default config content
+default content
 ```
 
 ## Installation

@@ -15,7 +15,7 @@ CLI Dev:
 * --pager pages via $PAGER, or less when unset
 * --slow prints at 1200 chars/min
 * Auto-bump versions using semantic versioning
-* Install on PATH, reinstall after changes
+* Install on PATH, reinstall after changes, never copy
 * Commit and push changes after finishing
 * Projects in ~/Projects/; scripts in ~/Work/
 * Works when piped
