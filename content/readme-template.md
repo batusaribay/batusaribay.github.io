@@ -29,15 +29,9 @@ Options:
 Examples
 ```
 
-## Notes
-
-Only what the reader cannot infer. Per note separated by a blank line, no bullets.
-
 ## Config
 
-Optional. Reads `~/.config/{name}/config.toml` if present, or
-`%APPDATA%\{name}\config.toml` on Windows. Flags override the file; defaults
-apply otherwise.
+**Path:** `~/.config/{name}/config.toml`
 
 ```toml
 default content
