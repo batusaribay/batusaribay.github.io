@@ -72,30 +72,6 @@ scripts/sync-mds.sh [SOURCE_DIR]
 The committed `index.html` is the last local build; CI rebuilds the deployed
 copy.
 
-## Notes
-
-`data/profile.json` holds the email, XMR address, social links, and project
-list.
-
-Project descriptions come from each repository's `Cargo.toml`. The build needs
-network access and fails when a description is missing.
-
-A new preview filename goes in `PREVIEW` in `build.mjs`.
-
-The docs are `content/agents.md`, `content/readme-template.md`, and
-`content/setup.md`. `scripts/sync-mds.sh` copies them from `SOURCE_DIR`,
-rebuilds, commits, and pushes.
-
-Preview images keep their own colors: dark background, green `$` prompt, white
-and gray text. The site does not tint them.
-
-The look is character based: monospace type, box-drawing panel borders with the
-project name on the top edge, square corners, no icons.
-
-Theme palettes follow their upstream projects: Everforest, Flexoki Light,
-Solitude, and Vantablack. Each keeps its own background, foreground, and border
-colors.
-
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
