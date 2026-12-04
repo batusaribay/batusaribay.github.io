@@ -37,4 +37,4 @@ Web Dev:
 * Themes: Everforest (default), Flexoki Light, Solitude, Vantablack
 * Languages: English, Russian, Turkish
 * Keybindings: Neovim defaults
-* Style: TUI, monospace, sharp corners
+* Style: blocky, monospace, sharp corners
