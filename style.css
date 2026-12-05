@@ -241,6 +241,8 @@ body {
 }
 .card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding-top: 0.85rem;
   border: 1px solid var(--line);
   scroll-margin-block: 1.5rem;
@@ -275,7 +277,7 @@ body {
 }
 .card p {
   margin: 0;
-  padding: 0.8rem 1rem 0.5rem;
+  padding: 0.8rem 1rem 0.4rem;
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -284,10 +286,11 @@ body {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem;
-  margin: 0;
-  padding: 0 1rem 1rem;
+  margin: auto 0 0;
+  padding: 0 1rem 0.9rem;
   color: var(--muted);
   font-size: 0.75rem;
+  line-height: 1.35;
 }
 .card .meta .sep { opacity: 0.6; }
 .doc {
