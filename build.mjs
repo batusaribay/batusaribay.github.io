@@ -3,7 +3,7 @@
 //
 //   node build.mjs [--out _site]
 //
-// No dependencies. Project descriptions are read from the repository that
+// No dependencies. Descriptions and versions are read from the repository that
 // owns them, so Cargo.toml stays the source of truth.
 
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -124,19 +124,56 @@ async function fetchText(url) {
   fail(`${url}: ${last}`);
 }
 
-async function cargoDescription(name) {
+function packageSection(text) {
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((line) => line.trim() === "[package]");
+  if (start < 0) return "";
+  const section = [];
+  for (let index = start + 1; index < lines.length; index += 1) {
+    if (/^\s*\[/.test(lines[index])) break;
+    section.push(lines[index]);
+  }
+  return section.join("\n");
+}
+
+function unquote(value) {
+  return value.replaceAll('\\"', '"').replaceAll("\\\\", "\\");
+}
+
+async function cargoPackage(name) {
   const url = `https://raw.githubusercontent.com/${USER}/${name}/HEAD/Cargo.toml`;
   const text = await fetchText(url);
-  const match = /^description\s*=\s*"((?:[^"\\]|\\.)*)"\s*$/m.exec(text);
-  if (!match) fail(`${name}: Cargo.toml has no package description`);
-  const description = match[1]
-    .replaceAll('\\"', '"')
-    .replaceAll("\\\\", "\\")
+  const section = packageSection(text);
+  const descriptionMatch = /^description\s*=\s*"((?:[^"\\]|\\.)*)"\s*$/m.exec(section);
+  if (!descriptionMatch) fail(`${name}: Cargo.toml has no package description`);
+  const description = unquote(descriptionMatch[1])
     .split(/\s+/)
     .filter(Boolean)
     .join(" ");
   if (!description) fail(`${name}: empty package description`);
-  return description;
+  const versionMatch = /^version\s*=\s*"([^"]*)"\s*$/m.exec(section);
+  return {
+    description,
+    version: versionMatch?.[1].trim() || null,
+  };
+}
+
+async function lastUpdate(name) {
+  const url = `https://github.com/${USER}/${name}/commits.atom`;
+  let text;
+  try {
+    text = await fetchText(url);
+  } catch (error) {
+    console.warn(`build: ${name}: no commit feed (${error.message})`);
+    return null;
+  }
+  const entry = /<entry>[\s\S]*?<\/entry>/.exec(text)?.[0] ?? "";
+  const updated = /<updated>([^<]+)<\/updated>/.exec(entry)?.[1]?.trim() ?? "";
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(updated)) {
+    console.warn(`build: ${name}: commit feed has no usable date`);
+    return null;
+  }
+  return { iso: updated, date: updated.slice(0, 10) };
 }
 
 function info(profile) {
@@ -188,10 +225,22 @@ function card(project) {
   const file = PREVIEW[project.name] ?? DEFAULT_PREVIEW;
   const image = `https://raw.githubusercontent.com/${USER}/${project.name}/HEAD/${file}`;
   const name = escape(project.name);
+  const meta = [];
+  if (project.version) {
+    meta.push(`<span class="version">v${escape(project.version)}</span>`);
+  }
+  if (project.updated) {
+    meta.push(
+      `<time datetime="${escape(project.updated.iso)}">updated ${escape(project.updated.date)}</time>`,
+    );
+  }
+  const footer = meta.length
+    ? `\n        <footer class="meta">${meta.join(' <span class="sep" aria-hidden="true">·</span> ')}</footer>`
+    : "";
   return `      <article class="card" data-name="${name}">
         <h3><a href="${url}">${name}</a></h3>
         <a class="preview" href="${url}"><img src="${image}" alt="${name} preview" loading="lazy" decoding="async"></a>
-        <p>${escape(project.description)}</p>
+        <p>${escape(project.description)}</p>${footer}
       </article>`;
 }
 
@@ -202,11 +251,12 @@ function replaceAll(haystack, needle, value) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const profile = loadProfile();
-  const descriptions = await Promise.all(profile.projects.map(cargoDescription));
-  const projects = profile.projects.map((name, index) => ({
-    name,
-    description: descriptions[index],
-  }));
+  const projects = await Promise.all(
+    profile.projects.map(async (name) => {
+      const [pkg, updated] = await Promise.all([cargoPackage(name), lastUpdate(name)]);
+      return { name, ...pkg, updated };
+    }),
+  );
 
   const template = readFileSync(join(ROOT, "template.html"), "utf8");
   const agents = readFileSync(join(ROOT, "content", "agents.md"), "utf8");

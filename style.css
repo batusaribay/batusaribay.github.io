@@ -275,10 +275,21 @@ body {
 }
 .card p {
   margin: 0;
-  padding: 0.8rem 1rem 1rem;
+  padding: 0.8rem 1rem 0.5rem;
   color: var(--muted);
   font-size: 0.9rem;
 }
+.card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.card .meta .sep { opacity: 0.6; }
 .doc {
   margin: 0;
   padding: 1rem 1.1rem;

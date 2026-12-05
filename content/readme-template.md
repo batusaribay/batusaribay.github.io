@@ -31,7 +31,7 @@ Examples
 
 ## Config
 
-**Path:** `~/.config/{name}/config.toml`
+`~/.config/{name}/config.toml`
 
 ```toml
 default content

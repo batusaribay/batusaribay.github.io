@@ -12,10 +12,12 @@ without a server or a framework.
 ## How it works
 
 `build.mjs` reads `data/profile.json`, fetches each project's `Cargo.toml` from
-`raw.githubusercontent.com`, and uses its package description. It fills
-`template.html` and inlines `content/agents.md`, `content/readme-template.md`,
-and `content/setup.md`. The output is `index.html`, `style.css`, and the icon
-files, with no framework and no runtime dependencies.
+`raw.githubusercontent.com`, and uses its package description and version. It
+also reads each repository's commits feed for the date of the latest commit. It
+fills `template.html` and inlines `content/agents.md`,
+`content/readme-template.md`, and `content/setup.md`. The output is
+`index.html`, `style.css`, and the icon files, with no framework and no runtime
+dependencies.
 
 The page is a tabbed terminal: four categories (info, projects, agent
 guidelines, readme template), one visible at a time, with a top bar that stays
@@ -28,9 +30,13 @@ Previews are the images each repository keeps at the top of its README:
 `raw.githubusercontent.com`, so a new preview in a project repository appears
 without a rebuild.
 
+Each card shows the package version and the date of the latest commit. Both are
+read when the site is built, so a project push appears on the next daily build.
+A missing version or feed only drops that field; it does not fail the build.
+
 The workflow builds the site and deploys `_site` to GitHub Pages on every push,
 on demand, and daily at 06:30 UTC. The build needs network access for the
-`Cargo.toml` descriptions.
+manifest files and commit feeds.
 
 The page has four themes: flexoki light, solitude, everforest, and vantablack.
 With no saved choice it follows the system color scheme, using solitude for a

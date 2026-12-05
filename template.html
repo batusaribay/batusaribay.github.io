@@ -272,9 +272,13 @@ const searchResults = document.getElementById("search-results");
 const searchFeedback = document.getElementById("search-feedback");
 const searchButton = document.getElementById("search-button");
 
+const cardMeta = (card) =>
+  card.querySelector(".meta")?.textContent.replace(/\s+/g, " ").trim() ?? "";
+
 const searchItems = allCards.map((card) => ({
   name: card.dataset.name,
   description: card.querySelector("p")?.textContent ?? "",
+  meta: cardMeta(card),
   href: card.querySelector("h3 a")?.href ?? "",
 }));
 
@@ -288,7 +292,7 @@ const renderSearch = () => {
     return;
   }
   const matches = searchItems.filter((item) =>
-    `${item.name} ${item.description}`.toLowerCase().includes(query)
+    `${item.name} ${item.description} ${item.meta}`.toLowerCase().includes(query)
   );
   for (const item of matches) {
     const link = document.createElement("a");
@@ -413,7 +417,7 @@ const panelText = () => {
         const name = card.dataset.name ?? "";
         const url = card.querySelector("h3 a")?.href ?? "";
         const description = card.querySelector("p")?.textContent ?? "";
-        return `${name}\n${url}\n${description}`;
+        return [name, url, description, cardMeta(card)].filter(Boolean).join("\n");
       })
       .join("\n\n");
   }

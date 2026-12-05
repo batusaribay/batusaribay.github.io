@@ -1,40 +1,35 @@
 Replies:
-* English, plain text, no emojis, no em/en dashes
-* Avoid repetition
-* Explain the why, not just the what
-* Sources last, linked only, when facts are cited
-* Be brief, clear, and direct
+- English, no emojis, no em/en dashes, minimal markdown
+- Explain the why, not just the what
+- Be brief, clear, and direct without repetition
+- Sources last as links only, when facts are cited
 
 CLI Dev:
-* Rust
-* CLI
-* Cross-platform (Linux, macOS, Windows)
-* JSON
-* MIT license
-* Config: ~/.config/{name}/config.toml, %APPDATA%\{name}\config.toml
-* --pager pages via $PAGER, or less when unset
-* --slow prints at 1200 chars/min
-* Auto-bump versions using semantic versioning
-* Install on PATH, reinstall after changes, never copy
-* Commit and push changes after finishing
-* Projects in ~/Projects/; scripts in ~/Work/
-* Works when piped
-* Exit codes: 0 success, 1 runtime failure, 2 usage error
-* Color: terminals ANSI palette, help is plain and has no examples section
-* Cargo description: "A Rust CLI to <action>" or "A Rust CLI for <purpose>"
-* README follows README.template.md
-* Less comments
-* No unnecessary dependencies
-* Reflow prose to terminal width; 80 columns when not a TTY
-* Update preview.png or demo.gif when the visible output changes
-* CI checks every push, Ubuntu first; add macOS and Windows once Linux is green
+- Rust CLI for Linux, macOS, and Windows; keep dependencies and comments minimal
+- use exit codes 0 (success), 1 (runtime error), 2 (usage error)
+- Config at `~/.config/{name}/config.toml`; projects in `~/Projects/`, scripts in `~/Work/`
+- Flags: --json, --pager (uses $PAGER, fallback to less) and --slow (1200 chars/min)
+- Use terminal ANSI colors and rich formatting on TTYs, plain text when piped
+- Reflow prose to terminal width
+- Keep --help plain with no examples section
+- Cargo description: "A Rust CLI to <action>" or "A Rust CLI for <purpose>"
+- MIT license; README follows README.template.md
+- Update preview.png or demo.gif when visible output changes
+- Install on PATH and reinstall after changes
+- CI tests every push across all three platforms
+- Auto-bump versions (semver) after code changes
+- Only commit and push when asked
+- Only tag and release binaries when asked
+- TTS: --speak, local Piper, female English voice, unwrapped plain text, foreground playback
+- Clean CTRL-C
 
 Web Dev:
-* Programming Language: HTML, CSS, (JS if required)
-* Automation: GitHub Actions
-* Hosting: GitHub Pages
-* Platform: mobile and PC
-* Themes: Everforest (default), Flexoki Light, Solitude, Vantablack
-* Languages: English, Russian, Turkish
-* Keybindings: Neovim defaults
-* Style: blocky, monospace, sharp corners
+- Programming Language: HTML, CSS, (JS if required)
+- Automation: GitHub Actions
+- Hosting: GitHub Pages
+- Platform: mobile and PC
+- Themes: Flexoki Light (default), Solitude, Everforest, Vantablack
+- Languages: English, Russian, Turkish
+- Keybindings: Neovim defaults
+- Style: blocky, monospace, sharp corners
+- Layout: card grid
