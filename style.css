@@ -27,16 +27,6 @@ html[data-theme="solitude"] {
   --line: #343d41;
   --line-hover: #798186;
 }
-html[data-theme="vantablack"] {
-  color-scheme: dark;
-  --bg: #000000;
-  --fg: #e6e6e6;
-  --muted: #8c8c8c;
-  --bright: #ffffff;
-  --line: #222222;
-  --line-hover: #6e6e6e;
-}
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {

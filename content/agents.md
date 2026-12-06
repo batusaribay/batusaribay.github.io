@@ -31,8 +31,9 @@ Web Dev:
 - Automation: GitHub Actions
 - Hosting: GitHub Pages
 - Platform: mobile and PC
-- Themes: Flexoki Light (default), Solitude, Everforest, Vantablack
+- Themes: Everforest (default), Flexoki Light, Solitude
 - Languages: English, Russian, Turkish
 - Keybindings: Neovim defaults
 - Style: ascii, monospace, sharp corners
 - Layout: card grid
+

@@ -38,13 +38,11 @@ The workflow builds the site and deploys `_site` to GitHub Pages on every push,
 on demand, and daily at 06:30 UTC. The build needs network access for the
 manifest files and commit feeds.
 
-The page has four themes: flexoki light, solitude, everforest, and vantablack.
-With no saved choice it follows the system color scheme, using solitude for a
-dark system and flexoki light for a light one, and it changes when the system
-does. `t` cycles forward, `T` cycles back, the theme picker in the top bar sets
-one directly, and a manual choice is stored in `localStorage` and stops the
-system follow. Older names such as `white` and `black` are mapped to the nearest
-theme.
+The page has three themes, in this order: everforest, flexoki light, and
+solitude. Everforest is the default. `t` cycles forward, `T` cycles back, the
+theme picker in the top bar sets one directly, and a manual choice is stored in
+`localStorage`. Older names such as `white`, `black`, and `forest` are mapped to
+the nearest theme.
 
 The top bar holds the tabs, a search button, a `?` button for the key map, a
 `:` button for the command palette, and the theme picker. `/` opens the project
@@ -72,7 +70,7 @@ xdg-open _site/index.html
 Optional document refresh:
 
 ```bash
-scripts/sync-mds.sh [SOURCE_DIR]
+scripts/sync-docs.sh [SOURCE_DIR]
 ```
 
 The committed `index.html` is the last local build; CI rebuilds the deployed
