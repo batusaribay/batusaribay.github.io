@@ -10,7 +10,7 @@ The problem it solves in one paragraph.
 
 ## How it works
 
-Architecture. Per paragraph separated by a blank line, no bullets.
+Architecture. Per paragraph separated by a blank line.
 
 ## Usage
 

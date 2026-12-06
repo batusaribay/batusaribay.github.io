@@ -10,7 +10,6 @@ CLI Dev:
 - Config at `~/.config/{name}/config.toml`; projects in `~/Projects/`, scripts in `~/Work/`
 - Flags: --json, --pager (uses $PAGER, fallback to less) and --slow (1200 chars/min)
 - Use terminal ANSI colors and rich formatting on TTYs, plain text when piped
-- Reflow prose to terminal width
 - Keep --help plain with no examples section
 - Cargo description: "A Rust CLI to <action>" or "A Rust CLI for <purpose>"
 - MIT license; README follows README.template.md
@@ -22,6 +21,10 @@ CLI Dev:
 - Only tag and release binaries when asked
 - TTS: --speak, local Piper, female English voice, unwrapped plain text, foreground playback
 - Clean CTRL-C
+- Release assets are `{name}-{platform}.tar.gz` or `.zip`, no version in the name:
+  linux-x86_64, macos-arm64, windows-x86_64. The archive holds the binary,
+  README.md, and LICENSE at the top level.
+- Release notes are `gh release create --generate-notes`
 
 Web Dev:
 - Programming Language: HTML, CSS, (JS if required)
