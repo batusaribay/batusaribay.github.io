@@ -11,7 +11,7 @@ set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 source_dir=${1:-"$HOME/Dropbox/Notes"}
 
-for name in AGENTS.md README.template.md SETUP.md; do
+for name in AGENTS.md README-template.md SETUP.md; do
     if [ ! -f "$source_dir/$name" ]; then
         echo "sync-mds: missing $source_dir/$name" >&2
         exit 1
@@ -19,7 +19,7 @@ for name in AGENTS.md README.template.md SETUP.md; do
 done
 
 cp "$source_dir/AGENTS.md" "$root/content/agents.md"
-cp "$source_dir/README.template.md" "$root/content/readme-template.md"
+cp "$source_dir/README-template.md" "$root/content/readme-template.md"
 cp "$source_dir/SETUP.md" "$root/content/setup.md"
 
 cd "$root"
