@@ -1,7 +1,7 @@
 OS: Omarchy
-Theme: Flexoki Light (Glassy)
+Theme: Everforest
 Keyboard Sounds: OmaThock (Cherry MX Black)
-Web Browser: Chromium
+Web Browser: Chrome
 Terminal Emulator: Foot
 Terminal Multiplexer: Tmux
 Text Editor: Neovim (LazyVim)

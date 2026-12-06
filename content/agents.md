@@ -34,5 +34,5 @@ Web Dev:
 - Themes: Flexoki Light (default), Solitude, Everforest, Vantablack
 - Languages: English, Russian, Turkish
 - Keybindings: Neovim defaults
-- Style: blocky, monospace, sharp corners
+- Style: ascii, monospace, sharp corners
 - Layout: card grid
