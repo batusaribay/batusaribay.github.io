@@ -250,8 +250,11 @@ body {
   font: 600 0.95rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 .card h3 a { color: var(--bright); text-decoration: none; }
-.card h3 a:focus { outline: none; }
-.card .preview:focus { outline: none; }
+.card h3 a:focus-visible,
+.card .preview:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 2px;
+}
 .card:hover h3 a,
 .card:focus-within h3 a { text-decoration: underline; }
 .preview {

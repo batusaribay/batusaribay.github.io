@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <script>
 try {
-  const aliases = { black: "solitude", white: "flexoki-light", light: "flexoki-light", flexoki: "flexoki-light", forest: "everforest" };
+  const aliases = { black: "solitude", white: "flexoki-light", light: "flexoki-light", flexoki: "flexoki-light", "flexoki light": "flexoki-light", forest: "everforest" };
   const themes = ["everforest", "flexoki-light", "solitude"];
   let stored = localStorage.getItem("theme");
   stored = aliases[stored] ?? stored;
@@ -160,7 +160,7 @@ commands
     <p class="feedback" id="search-feedback" role="status"></p>
   </div>
 </dialog>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
 const themes = ["everforest", "flexoki-light", "solitude"];
 const themeAliases = {
@@ -354,13 +354,6 @@ const move = (delta) => {
   focusCard(index);
 };
 
-const scrollDoc = (amount) => {
-  const doc = activeDoc();
-  if (!doc) return false;
-  doc.scrollBy({ top: amount });
-  return true;
-};
-
 const toastEl = document.getElementById("toast");
 let toastTimer;
 const toast = (message) => {
@@ -385,8 +378,12 @@ const writeClipboard = async (text) => {
     textarea.style.opacity = "0";
     document.body.append(textarea);
     textarea.select();
-    document.execCommand("copy");
+    const copied = document.execCommand("copy");
     textarea.remove();
+    if (!copied) {
+      toast("copy failed");
+      return;
+    }
   }
   toast("copied");
 };

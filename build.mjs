@@ -288,6 +288,9 @@ async function main() {
   document = replaceAll(document, "{{AGENTS}}", escape(agents));
   document = replaceAll(document, "{{README_TEMPLATE}}", escape(readmeTemplate));
   document = replaceAll(document, "{{SETUP}}", setupRows(setup));
+  if (document.includes("{{")) {
+    throw new Error("template has an unreplaced placeholder");
+  }
 
   mkdirSync(args.out, { recursive: true });
   const index = join(args.out, "index.html");

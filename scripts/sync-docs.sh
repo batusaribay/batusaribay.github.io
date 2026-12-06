@@ -2,7 +2,7 @@
 # Copy the agent guidelines, README template, and setup notes into the site,
 # rebuild, and push.
 #
-#   scripts/sync-mds.sh [SOURCE_DIR]
+#   scripts/sync-docs.sh [SOURCE_DIR]
 #
 # SOURCE_DIR defaults to ~/Dropbox/Notes.
 
@@ -13,7 +13,7 @@ source_dir=${1:-"$HOME/Dropbox/Notes"}
 
 for name in AGENTS.md README-template.md SETUP.md; do
     if [ ! -f "$source_dir/$name" ]; then
-        echo "sync-mds: missing $source_dir/$name" >&2
+        echo "sync-docs: missing $source_dir/$name" >&2
         exit 1
     fi
 done
@@ -25,7 +25,7 @@ cp "$source_dir/SETUP.md" "$root/content/setup.md"
 cd "$root"
 
 if command -v node >/dev/null 2>&1; then
-    node build.mjs --out . || echo "sync-mds: rebuild failed; CI will rebuild" >&2
+    node build.mjs --out . || echo "sync-docs: rebuild failed; CI will rebuild" >&2
 fi
 
 git add content/agents.md content/readme-template.md content/setup.md
@@ -34,10 +34,10 @@ if [ -f index.html ]; then
 fi
 
 if git diff --cached --quiet -- content index.html; then
-    echo "sync-mds: docs already in sync"
+    echo "sync-docs: docs already in sync"
     exit 0
 fi
 
 git commit -q -m "Sync docs" -- content index.html
 git push
-echo "sync-mds: pushed"
+echo "sync-docs: pushed"
