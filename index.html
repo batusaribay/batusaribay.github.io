@@ -1,14 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="everforest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
+<link rel="canonical" href="https://batusaribay.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Batu Saribay">
+<meta property="og:title" content="Batu Saribay">
+<meta property="og:description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
+<meta property="og:url" content="https://batusaribay.github.io/">
+<meta property="og:image" content="https://batusaribay.github.io/apple-touch-icon.png">
+<meta property="og:image:width" content="180">
+<meta property="og:image:height" content="180">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Batu Saribay">
+<meta name="twitter:description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
+<meta name="twitter:image" content="https://batusaribay.github.io/apple-touch-icon.png">
+<meta name="twitter:image:alt" content="Batu Saribay">
 <title>Batu Saribay</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=c63ac194">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3150d274">
-<link rel="stylesheet" href="style.css?v=6298aa9d">
+<link rel="stylesheet" href="style.css?v=d3ea65ed">
 <script>
 try {
   const aliases = { black: "solitude", white: "flexoki-light", light: "flexoki-light", flexoki: "flexoki-light", "flexoki light": "flexoki-light", forest: "everforest" };
@@ -38,13 +52,14 @@ try {
 </style></noscript>
 </head>
 <body>
+<header>
 <h1 class="sr-only">Batu Saribay</h1>
 <div class="topbar">
   <div class="tabs" role="tablist" aria-label="Categories">
-    <button class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
-    <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
-    <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
-    <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
+    <button type="button" class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
+    <button type="button" class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
+    <button type="button" class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
+    <button type="button" class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
   </div>
   <div class="controls">
     <button type="button" class="control" id="search-button" title="Search (/)" aria-label="Search projects">
@@ -73,6 +88,7 @@ try {
     </details>
   </div>
 </div>
+</header>
 <main>
   <section class="panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" data-label="info">
     <h2 class="section-label">goal</h2>
@@ -93,6 +109,7 @@ try {
     <p class="kv"><span class="key">Terminal Emulator</span>Foot</p>
     <p class="kv"><span class="key">Terminal Multiplexer</span>Tmux</p>
     <p class="kv"><span class="key">Text Editor</span>Neovim (LazyVim)</p>
+    <p class="kv"><span class="key">Markdown Editor</span>Zed</p>
     <p class="kv"><span class="key">Image Viewer</span>Chafa</p>
     <p class="kv"><span class="key">Harness</span>OpenCode (Go plan)</p>
     <p class="kv"><span class="key">Model</span>DeepSeek V4.1 Flash 1017</p>
@@ -102,64 +119,66 @@ try {
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects" hidden>
+    <h2 class="sr-only">projects</h2>
     <div class="grid">
       <article class="card" data-name="calc">
         <h3><a href="https://github.com/batusaribay/calc">calc</a></h3>
         <a class="preview" href="https://github.com/batusaribay/calc"><img src="https://raw.githubusercontent.com/batusaribay/calc/HEAD/preview.png" alt="calc preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI to evaluate expressions</p>
-        <footer class="meta"><span class="version">v0.2.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-04T19:15:48Z">updated 2026-12-04</time></footer>
+        <footer class="meta"><span class="version">v0.2.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:24:20Z">updated 2026-12-06</time></footer>
       </article>
       <article class="card" data-name="dictionary">
         <h3><a href="https://github.com/batusaribay/dictionary">dictionary</a></h3>
         <a class="preview" href="https://github.com/batusaribay/dictionary"><img src="https://raw.githubusercontent.com/batusaribay/dictionary/HEAD/preview.png" alt="dictionary preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI for offline dictionary lookups</p>
-        <footer class="meta"><span class="version">v0.4.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T09:17:50Z">updated 2026-12-06</time></footer>
+        <footer class="meta"><span class="version">v0.5.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:26:32Z">updated 2026-12-06</time></footer>
       </article>
       <article class="card" data-name="email">
         <h3><a href="https://github.com/batusaribay/email">email</a></h3>
         <a class="preview" href="https://github.com/batusaribay/email"><img src="https://raw.githubusercontent.com/batusaribay/email/HEAD/preview.png" alt="email preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI for email over IMAP and SMTP</p>
-        <footer class="meta"><span class="version">v0.3.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T09:17:52Z">updated 2026-12-06</time></footer>
+        <footer class="meta"><span class="version">v0.4.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:26:40Z">updated 2026-12-06</time></footer>
       </article>
       <article class="card" data-name="media-player">
         <h3><a href="https://github.com/batusaribay/media-player">media-player</a></h3>
         <a class="preview" href="https://github.com/batusaribay/media-player"><img src="https://raw.githubusercontent.com/batusaribay/media-player/HEAD/preview.png" alt="media-player preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI to play audio, video, and radio from local files or the web</p>
-        <footer class="meta"><span class="version">v0.7.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-05T15:31:36Z">updated 2026-12-05</time></footer>
+        <footer class="meta"><span class="version">v0.8.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-07T18:42:12Z">updated 2026-12-07</time></footer>
       </article>
       <article class="card" data-name="news">
         <h3><a href="https://github.com/batusaribay/news">news</a></h3>
         <a class="preview" href="https://github.com/batusaribay/news"><img src="https://raw.githubusercontent.com/batusaribay/news/HEAD/preview.png" alt="news preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI to read news, feeds, and releases</p>
-        <footer class="meta"><span class="version">v0.13.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T09:17:46Z">updated 2026-12-06</time></footer>
+        <footer class="meta"><span class="version">v0.14.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:26:34Z">updated 2026-12-06</time></footer>
       </article>
       <article class="card" data-name="otw">
         <h3><a href="https://github.com/batusaribay/otw">otw</a></h3>
         <a class="preview" href="https://github.com/batusaribay/otw"><img src="https://raw.githubusercontent.com/batusaribay/otw/HEAD/preview.png" alt="otw preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI for OverTheWire games</p>
-        <footer class="meta"><span class="version">v0.4.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T09:17:54Z">updated 2026-12-06</time></footer>
+        <footer class="meta"><span class="version">v0.5.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:26:41Z">updated 2026-12-06</time></footer>
       </article>
       <article class="card" data-name="saturn-art">
         <h3><a href="https://github.com/batusaribay/saturn-art">saturn-art</a></h3>
         <a class="preview" href="https://github.com/batusaribay/saturn-art"><img src="https://raw.githubusercontent.com/batusaribay/saturn-art/HEAD/demo.gif" alt="saturn-art preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI to render ray-traced Saturn</p>
-        <footer class="meta"><span class="version">v0.3.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T12:26:44Z">updated 2026-12-06</time></footer>
+        <footer class="meta"><span class="version">v0.3.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:24:20Z">updated 2026-12-06</time></footer>
       </article>
       <article class="card" data-name="web-search">
         <h3><a href="https://github.com/batusaribay/web-search">web-search</a></h3>
         <a class="preview" href="https://github.com/batusaribay/web-search"><img src="https://raw.githubusercontent.com/batusaribay/web-search/HEAD/preview.png" alt="web-search preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI to search the web</p>
-        <footer class="meta"><span class="version">v0.6.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T09:17:56Z">updated 2026-12-06</time></footer>
+        <footer class="meta"><span class="version">v0.7.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:26:38Z">updated 2026-12-06</time></footer>
       </article>
       <article class="card" data-name="wiki">
         <h3><a href="https://github.com/batusaribay/wiki">wiki</a></h3>
         <a class="preview" href="https://github.com/batusaribay/wiki"><img src="https://raw.githubusercontent.com/batusaribay/wiki/HEAD/preview.png" alt="wiki preview" loading="lazy" decoding="async"></a>
         <p>A Rust CLI to read Wikipedia, It&#39;s FOSS, and wikiHow</p>
-        <footer class="meta"><span class="version">v0.4.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T09:17:48Z">updated 2026-12-06</time></footer>
+        <footer class="meta"><span class="version">v0.5.0</span> <span class="sep" aria-hidden="true">·</span> <time datetime="2026-12-06T19:26:36Z">updated 2026-12-06</time></footer>
       </article>
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
+    <h2 class="sr-only">agent guidelines</h2>
     <pre class="doc" tabindex="0">Replies:
 - English, no emojis, no em/en dashes, minimal markdown
 - Explain the why, not just the what
@@ -202,6 +221,7 @@ Web Dev:
 </pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
+    <h2 class="sr-only">readme template</h2>
     <pre class="doc" tabindex="0"># &lt;name&gt;
 
 A Rust CLI to &lt;action&gt; or A Rust CLI for &lt;purpose&gt;
@@ -259,6 +279,7 @@ This project is licensed under the [MIT License](LICENSE).
   <div class="overlay-body">
     <div class="overlay-head">
       <h2 id="help-title">keys</h2>
+      <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
     </div>
     <pre class="help">navigation
   j k        move between projects
@@ -293,25 +314,28 @@ commands
   <form class="overlay-body" id="command-form">
     <div class="overlay-head">
       <h2 id="command-title">command</h2>
+      <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
     </div>
     <label class="sr-only" for="command-input">Command</label>
     <div class="command-line">
       <span class="prompt" aria-hidden="true">:</span>
-      <input id="command-input" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <input type="text" id="command-input" autocomplete="off" spellcheck="false" autocapitalize="off">
     </div>
     <p class="feedback" id="command-feedback" role="status"></p>
     <p class="command-hint">theme &lt;name&gt; | search &lt;text&gt; | open &lt;project&gt;<br>info | projects | guidelines | template<br>help | q</p>
+    <button type="submit" class="sr-only" tabindex="-1">run</button>
   </form>
 </dialog>
 <dialog class="overlay" id="search-dialog" aria-labelledby="search-title">
   <div class="overlay-body">
     <div class="overlay-head">
       <h2 id="search-title">search</h2>
+      <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
     </div>
     <label class="sr-only" for="search-input">Search projects</label>
     <div class="command-line">
       <span class="prompt" aria-hidden="true">/</span>
-      <input id="search-input" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <input type="text" id="search-input" autocomplete="off" spellcheck="false" autocapitalize="off">
     </div>
     <div class="search-results" id="search-results"></div>
     <p class="feedback" id="search-feedback" role="status"></p>
@@ -579,11 +603,12 @@ const commandInput = document.getElementById("command-input");
 const feedback = document.getElementById("command-feedback");
 
 const closeDialog = (dialog) => {
-  if (dialog.contains(document.activeElement)) {
-    document.activeElement.blur();
-  }
   dialog.close();
 };
+
+for (const button of document.querySelectorAll("[data-close]")) {
+  button.addEventListener("click", () => closeDialog(button.closest("dialog")));
+}
 
 const openHelp = () => {
   if (!helpDialog.open) helpDialog.showModal();
@@ -602,11 +627,6 @@ document.getElementById("command-button").addEventListener("click", openCommand)
 for (const dialog of [helpDialog, commandDialog, searchDialog]) {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog(dialog);
-  });
-  dialog.addEventListener("close", () => {
-    if (document.activeElement instanceof HTMLElement && dialog.contains(document.activeElement)) {
-      document.activeElement.blur();
-    }
   });
 }
 
@@ -751,9 +771,13 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const initialHash = location.hash.slice(1);
-const initial = ["links", "contact", "setup"].includes(initialHash) ? "info" : initialHash;
-activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "info", { scroll: false });
+const hashTab = () => {
+  const hash = location.hash.slice(1);
+  const name = ["links", "contact", "setup"].includes(hash) ? "info" : hash;
+  return tabs.some((tab) => tab.dataset.tab === name) ? name : "info";
+};
+window.addEventListener("hashchange", () => activate(hashTab()));
+activate(hashTab(), { scroll: false });
 </script>
 </body>
 </html>

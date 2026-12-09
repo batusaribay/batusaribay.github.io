@@ -1,10 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="everforest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
+<link rel="canonical" href="https://batusaribay.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Batu Saribay">
+<meta property="og:title" content="Batu Saribay">
+<meta property="og:description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
+<meta property="og:url" content="https://batusaribay.github.io/">
+<meta property="og:image" content="https://batusaribay.github.io/apple-touch-icon.png">
+<meta property="og:image:width" content="180">
+<meta property="og:image:height" content="180">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Batu Saribay">
+<meta name="twitter:description" content="Batu Saribay: info, projects, agent guidelines, and README template.">
+<meta name="twitter:image" content="https://batusaribay.github.io/apple-touch-icon.png">
+<meta name="twitter:image:alt" content="Batu Saribay">
 <title>Batu Saribay</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,13 +52,14 @@ try {
 </style></noscript>
 </head>
 <body>
+<header>
 <h1 class="sr-only">Batu Saribay</h1>
 <div class="topbar">
   <div class="tabs" role="tablist" aria-label="Categories">
-    <button class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
-    <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
-    <button class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
-    <button class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
+    <button type="button" class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" data-tab="info">info</button>
+    <button type="button" class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects">projects</button>
+    <button type="button" class="tab" role="tab" id="tab-guidelines" aria-controls="panel-guidelines" aria-selected="false" tabindex="-1" data-tab="guidelines">agent guidelines</button>
+    <button type="button" class="tab" role="tab" id="tab-template" aria-controls="panel-template" aria-selected="false" tabindex="-1" data-tab="template">readme template</button>
   </div>
   <div class="controls">
     <button type="button" class="control" id="search-button" title="Search (/)" aria-label="Search projects">
@@ -73,6 +88,7 @@ try {
     </details>
   </div>
 </div>
+</header>
 <main>
   <section class="panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" data-label="info">
     <h2 class="section-label">goal</h2>
@@ -87,14 +103,17 @@ try {
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-label="projects" hidden>
+    <h2 class="sr-only">projects</h2>
     <div class="grid">
 {{PROJECTS}}
     </div>
   </section>
   <section class="panel" role="tabpanel" id="panel-guidelines" aria-labelledby="tab-guidelines" data-label="agent guidelines" hidden>
+    <h2 class="sr-only">agent guidelines</h2>
     <pre class="doc" tabindex="0">{{AGENTS}}</pre>
   </section>
   <section class="panel" role="tabpanel" id="panel-template" aria-labelledby="tab-template" data-label="readme template" hidden>
+    <h2 class="sr-only">readme template</h2>
     <pre class="doc" tabindex="0">{{README_TEMPLATE}}</pre>
   </section>
 </main>
@@ -102,6 +121,7 @@ try {
   <div class="overlay-body">
     <div class="overlay-head">
       <h2 id="help-title">keys</h2>
+      <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
     </div>
     <pre class="help">navigation
   j k        move between projects
@@ -136,25 +156,28 @@ commands
   <form class="overlay-body" id="command-form">
     <div class="overlay-head">
       <h2 id="command-title">command</h2>
+      <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
     </div>
     <label class="sr-only" for="command-input">Command</label>
     <div class="command-line">
       <span class="prompt" aria-hidden="true">:</span>
-      <input id="command-input" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <input type="text" id="command-input" autocomplete="off" spellcheck="false" autocapitalize="off">
     </div>
     <p class="feedback" id="command-feedback" role="status"></p>
     <p class="command-hint">theme &lt;name&gt; | search &lt;text&gt; | open &lt;project&gt;<br>info | projects | guidelines | template<br>help | q</p>
+    <button type="submit" class="sr-only" tabindex="-1">run</button>
   </form>
 </dialog>
 <dialog class="overlay" id="search-dialog" aria-labelledby="search-title">
   <div class="overlay-body">
     <div class="overlay-head">
       <h2 id="search-title">search</h2>
+      <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
     </div>
     <label class="sr-only" for="search-input">Search projects</label>
     <div class="command-line">
       <span class="prompt" aria-hidden="true">/</span>
-      <input id="search-input" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <input type="text" id="search-input" autocomplete="off" spellcheck="false" autocapitalize="off">
     </div>
     <div class="search-results" id="search-results"></div>
     <p class="feedback" id="search-feedback" role="status"></p>
@@ -422,11 +445,12 @@ const commandInput = document.getElementById("command-input");
 const feedback = document.getElementById("command-feedback");
 
 const closeDialog = (dialog) => {
-  if (dialog.contains(document.activeElement)) {
-    document.activeElement.blur();
-  }
   dialog.close();
 };
+
+for (const button of document.querySelectorAll("[data-close]")) {
+  button.addEventListener("click", () => closeDialog(button.closest("dialog")));
+}
 
 const openHelp = () => {
   if (!helpDialog.open) helpDialog.showModal();
@@ -445,11 +469,6 @@ document.getElementById("command-button").addEventListener("click", openCommand)
 for (const dialog of [helpDialog, commandDialog, searchDialog]) {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog(dialog);
-  });
-  dialog.addEventListener("close", () => {
-    if (document.activeElement instanceof HTMLElement && dialog.contains(document.activeElement)) {
-      document.activeElement.blur();
-    }
   });
 }
 
@@ -594,9 +613,13 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const initialHash = location.hash.slice(1);
-const initial = ["links", "contact", "setup"].includes(initialHash) ? "info" : initialHash;
-activate(tabs.some((tab) => tab.dataset.tab === initial) ? initial : "info", { scroll: false });
+const hashTab = () => {
+  const hash = location.hash.slice(1);
+  const name = ["links", "contact", "setup"].includes(hash) ? "info" : hash;
+  return tabs.some((tab) => tab.dataset.tab === name) ? name : "info";
+};
+window.addEventListener("hashchange", () => activate(hashTab()));
+activate(hashTab(), { scroll: false });
 </script>
 </body>
 </html>

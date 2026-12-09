@@ -277,20 +277,24 @@ async function main() {
     'href="apple-touch-icon.png"',
     `href="apple-touch-icon.png?v=${touchVersion}"`,
   );
-  document = replaceAll(
-    document,
-    "{{PROJECTS}}",
-    projects.map(card).join("\n"),
+  const values = {
+    PROJECTS: projects.map(card).join("\n"),
+    INFO: info(profile),
+    CRYPTO: crypto(profile),
+    SOCIALS: socials(profile),
+    AGENTS: escape(agents),
+    README_TEMPLATE: escape(readmeTemplate),
+    SETUP: setupRows(setup),
+  };
+  document = document.replace(
+    /\{\{([A-Za-z_]+)\}\}/g,
+    (placeholder, key) => {
+      if (!Object.hasOwn(values, key)) {
+        fail(`template has an unreplaced placeholder: ${placeholder}`);
+      }
+      return values[key];
+    },
   );
-  document = replaceAll(document, "{{INFO}}", info(profile));
-  document = replaceAll(document, "{{CRYPTO}}", crypto(profile));
-  document = replaceAll(document, "{{SOCIALS}}", socials(profile));
-  document = replaceAll(document, "{{AGENTS}}", escape(agents));
-  document = replaceAll(document, "{{README_TEMPLATE}}", escape(readmeTemplate));
-  document = replaceAll(document, "{{SETUP}}", setupRows(setup));
-  if (document.includes("{{")) {
-    throw new Error("template has an unreplaced placeholder");
-  }
 
   mkdirSync(args.out, { recursive: true });
   const index = join(args.out, "index.html");

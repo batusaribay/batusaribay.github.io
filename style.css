@@ -88,6 +88,10 @@ body {
   outline: 1px solid var(--fg);
   outline-offset: -1px;
 }
+.tab[aria-selected="true"]:focus-visible {
+  outline-color: var(--bg);
+  outline-offset: -3px;
+}
 .controls {
   display: flex;
   flex: 0 0 auto;
@@ -153,6 +157,10 @@ body {
 .theme-options button[data-active] {
   background: var(--line);
   color: var(--bright);
+}
+.theme-options button[data-active]:focus-visible {
+  outline: 1px solid var(--bright);
+  outline-offset: -3px;
 }
 .panel { padding-top: 1.5rem; }
 .goal {
@@ -226,7 +234,7 @@ body {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
   gap: 1.9rem 1.25rem;
 }
 .card {
@@ -412,4 +420,7 @@ body {
     max-height: calc(100dvh - 1rem);
   }
 
+}
+@media (max-width: 22rem) {
+  .kv { grid-template-columns: 1fr; gap: 0; }
 }
