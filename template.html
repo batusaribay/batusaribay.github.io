@@ -613,6 +613,13 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// The page tracks the last input method so keyboard focus and mouse hover
+// never mark two cards at once.
+document.addEventListener("keydown", () => document.body.classList.add("keys"), true);
+for (const type of ["pointerdown", "pointermove"]) {
+  document.addEventListener(type, () => document.body.classList.remove("keys"), { passive: true });
+}
+
 const hashTab = () => {
   const hash = location.hash.slice(1);
   const name = ["links", "contact", "setup"].includes(hash) ? "info" : hash;

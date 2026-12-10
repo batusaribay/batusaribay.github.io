@@ -62,6 +62,8 @@ body {
   display: flex;
   flex: 1 1 auto;
   gap: 0.25rem;
+  padding: 2px;
+  margin: -2px;
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
@@ -83,14 +85,13 @@ body {
   background: var(--fg);
   color: var(--bg);
 }
-.tab:focus-visible,
+.tab:focus-visible {
+  outline: 1px solid var(--line-hover);
+  outline-offset: 1px;
+}
 .control:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: -1px;
-}
-.tab[aria-selected="true"]:focus-visible {
-  outline-color: var(--bg);
-  outline-offset: -3px;
 }
 .controls {
   display: flex;
@@ -158,9 +159,9 @@ body {
   background: var(--line);
   color: var(--bright);
 }
-.theme-options button[data-active]:focus-visible {
-  outline: 1px solid var(--bright);
-  outline-offset: -3px;
+.theme-options button:focus-visible {
+  outline: 1px solid var(--line-hover);
+  outline-offset: 1px;
 }
 .panel { padding-top: 1.5rem; }
 .goal {
@@ -245,8 +246,7 @@ body {
   border: 1px solid var(--line);
   scroll-margin-block: 1.5rem;
 }
-.card:hover,
-.card:focus-within { border-color: var(--line-hover); }
+.card:hover { border-color: var(--line-hover); }
 .card h3 {
   position: absolute;
   top: 0;
@@ -260,11 +260,13 @@ body {
 .card h3 a { color: var(--bright); text-decoration: none; }
 .card h3 a:focus-visible,
 .card .preview:focus-visible {
-  outline: 2px solid var(--bright);
-  outline-offset: 2px;
+  outline: 1px solid var(--line-hover);
+  outline-offset: 1px;
 }
-.card:hover h3 a,
-.card:focus-within h3 a { text-decoration: underline; }
+.card:hover h3 a { text-decoration: underline; }
+body.keys .tab:not([aria-selected="true"]):hover { color: var(--muted); }
+body.keys .card:hover { border-color: var(--line); }
+body.keys .card:hover h3 a { text-decoration: none; }
 .preview {
   display: block;
   border-bottom: 1px solid var(--line);
