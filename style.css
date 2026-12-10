@@ -62,8 +62,6 @@ body {
   display: flex;
   flex: 1 1 auto;
   gap: 0.25rem;
-  padding: 2px;
-  margin: -2px;
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
@@ -85,10 +83,7 @@ body {
   background: var(--fg);
   color: var(--bg);
 }
-.tab:focus-visible {
-  outline: 1px solid var(--line-hover);
-  outline-offset: 1px;
-}
+.tab:focus-visible,
 .control:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: -1px;
@@ -246,7 +241,8 @@ body {
   border: 1px solid var(--line);
   scroll-margin-block: 1.5rem;
 }
-.card:hover { border-color: var(--line-hover); }
+.card:hover,
+body.keys .card:focus-within { border-color: var(--line-hover); }
 .card h3 {
   position: absolute;
   top: 0;
@@ -260,13 +256,13 @@ body {
 .card h3 a { color: var(--bright); text-decoration: none; }
 .card h3 a:focus-visible,
 .card .preview:focus-visible {
-  outline: 1px solid var(--line-hover);
-  outline-offset: 1px;
+  outline: none;
 }
-.card:hover h3 a { text-decoration: underline; }
+.card:hover h3 a,
+body.keys .card:focus-within h3 a { text-decoration: underline; }
 body.keys .tab:not([aria-selected="true"]):hover { color: var(--muted); }
-body.keys .card:hover { border-color: var(--line); }
-body.keys .card:hover h3 a { text-decoration: none; }
+body.keys .card:hover:not(:focus-within) { border-color: var(--line); }
+body.keys .card:hover:not(:focus-within) h3 a { text-decoration: none; }
 .preview {
   display: block;
   border-bottom: 1px solid var(--line);
