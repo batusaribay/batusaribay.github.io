@@ -44,20 +44,18 @@ theme picker in the top bar sets one directly, and a manual choice is stored in
 `localStorage`. Older names such as `white`, `black`, and `forest` are mapped to
 the nearest theme.
 
-The top bar holds the tabs, a search button, a `?` button for the key map, a
-`:` button for the command palette, and the theme picker. `/` opens the project
-search. `h` `j` `k` `l` move between projects, `Enter` opens the focused
-project, `O` opens it in a new tab, `y` copies its link, and `Y` copies
-everything on the current tab, `g` and `G` go to the first and last, `d` and `u`
-move half a page, `1` to `4` jump to a tab, and `H`/`L` or the left and right
-arrows switch tabs. On the guidelines and template tabs, `j`, `k`, and the
-arrows scroll the document box. `?` shows all keys at any time.
+The top bar holds the tabs, a search button, a `?` button for the key map, and
+the theme picker. `/` opens the project search. `h` `j` `k` `l` move between
+projects, `Enter` opens the focused project, `O` opens it in a new tab, `y`
+copies its link, and `Y` copies everything on the current tab, `g` and `G` go
+to the first and last, `d` and `u` move half a page, `1` to `4` jump to a tab,
+and `H`/`L` or the left and right arrows switch tabs. On the guidelines and
+template tabs, `j`, `k`, and the arrows scroll the document box. `?` shows all
+keys at any time. `r` reloads the page and `R` reloads the project previews,
+the only content that can go stale without a rebuild.
 
-The command palette accepts `:theme everforest`, `:search rust`,
-`:open calc`, `:help`, and `:q`.
-
-On mobile the tabs scroll horizontally, the `?`, `:`, search, and theme controls
-are available as buttons and a menu, and search opens in a dialog.
+On mobile the tabs scroll horizontally, the `?`, search, and theme controls are
+available as buttons and a menu, and search opens in a dialog.
 Without JavaScript the page is a plain stack of categories.
 
 ## Usage

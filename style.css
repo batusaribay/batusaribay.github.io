@@ -341,15 +341,15 @@ body.keys .card:hover:not(:focus-within) h3 a { text-decoration: none; }
   font: 0.82rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   white-space: pre-wrap;
 }
-.command-line {
+.prompt-line {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--line);
 }
-.command-line .prompt { color: var(--fg); }
-.command-line input {
+.prompt-line .prompt { color: var(--fg); }
+.prompt-line input {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -362,11 +362,6 @@ body.keys .card:hover:not(:focus-within) h3 a { text-decoration: none; }
 .feedback {
   min-height: 1.4em;
   margin: 0.6rem 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.command-hint {
-  margin: 0.4rem 0 0;
   color: var(--muted);
   font-size: 0.8rem;
 }

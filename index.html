@@ -22,7 +22,7 @@
 <title>Batu Saribay</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=c63ac194">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3150d274">
-<link rel="stylesheet" href="style.css?v=1d832374">
+<link rel="stylesheet" href="style.css?v=0266e95e">
 <script>
 try {
   const aliases = { black: "solitude", white: "flexoki-light", light: "flexoki-light", flexoki: "flexoki-light", "flexoki light": "flexoki-light", forest: "everforest" };
@@ -69,7 +69,6 @@ try {
       </svg>
     </button>
     <button type="button" class="control" id="help-button" title="Keys (?)" aria-label="Show keys"><span class="glyph">?</span></button>
-    <button type="button" class="control" id="command-button" title="Command (:)" aria-label="Command palette">:</button>
     <details class="theme-picker" id="theme-picker">
       <summary class="control theme-current" id="theme-current" aria-label="Theme: everforest" title="Theme: everforest">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -298,33 +297,11 @@ This project is licensed under the [MIT License](LICENSE).
 
 page
   ?          this help
-  :          command
   t T        next or previous theme
-  esc        clear focus
-
-commands
-  :theme everforest
-  :search rust
-  :open calc
-  :help
-  :q</pre>
+  r          reload the page
+  R          reload the previews
+  esc        clear focus</pre>
   </div>
-</dialog>
-<dialog class="overlay" id="command-dialog" aria-labelledby="command-title">
-  <form class="overlay-body" id="command-form">
-    <div class="overlay-head">
-      <h2 id="command-title">command</h2>
-      <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
-    </div>
-    <label class="sr-only" for="command-input">Command</label>
-    <div class="command-line">
-      <span class="prompt" aria-hidden="true">:</span>
-      <input type="text" id="command-input" autocomplete="off" spellcheck="false" autocapitalize="off">
-    </div>
-    <p class="feedback" id="command-feedback" role="status"></p>
-    <p class="command-hint">theme &lt;name&gt; | search &lt;text&gt; | open &lt;project&gt;<br>info | projects | guidelines | template<br>help | q</p>
-    <button type="submit" class="sr-only" tabindex="-1">run</button>
-  </form>
 </dialog>
 <dialog class="overlay" id="search-dialog" aria-labelledby="search-title">
   <div class="overlay-body">
@@ -333,7 +310,7 @@ commands
       <button type="button" class="control overlay-close" data-close aria-label="Close">x</button>
     </div>
     <label class="sr-only" for="search-input">Search projects</label>
-    <div class="command-line">
+    <div class="prompt-line">
       <span class="prompt" aria-hidden="true">/</span>
       <input type="text" id="search-input" autocomplete="off" spellcheck="false" autocapitalize="off">
     </div>
@@ -513,6 +490,18 @@ const gridColumns = () =>
     .gridTemplateColumns.split(" ")
     .filter(Boolean).length || 1;
 
+// Previews live outside the build, so a pushed image stays cached. A timestamp
+// makes the browser request it again without touching the rest of the page.
+const bustPreviews = () => {
+  const images = Array.from(document.querySelectorAll("#panel-projects .preview img"));
+  for (const img of images) {
+    const url = new URL(img.src, location.href);
+    url.searchParams.set("t", Date.now());
+    img.src = url.href;
+  }
+  if (images.length) toast("previews reloaded");
+};
+
 const focusCard = (index) => {
   const cards = visibleCards();
   if (!cards.length) return;
@@ -598,9 +587,6 @@ const copyTab = async () => {
 };
 
 const helpDialog = document.getElementById("help-dialog");
-const commandDialog = document.getElementById("command-dialog");
-const commandInput = document.getElementById("command-input");
-const feedback = document.getElementById("command-feedback");
 
 const closeDialog = (dialog) => {
   dialog.close();
@@ -614,89 +600,17 @@ const openHelp = () => {
   if (!helpDialog.open) helpDialog.showModal();
 };
 
-const openCommand = () => {
-  if (!commandDialog.open) commandDialog.showModal();
-  commandInput.value = "";
-  feedback.textContent = "";
-  commandInput.focus();
-};
-
 document.getElementById("help-button").addEventListener("click", openHelp);
-document.getElementById("command-button").addEventListener("click", openCommand);
 
-for (const dialog of [helpDialog, commandDialog, searchDialog]) {
+for (const dialog of [helpDialog, searchDialog]) {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog(dialog);
   });
 }
 
-const openProject = (name) => {
-  const card = allCards.find((item) => item.dataset.name.toLowerCase() === name.toLowerCase());
-  const link = card?.querySelector("a");
-  if (!link) return false;
-  window.location.href = link.href;
-  return true;
-};
-
-const runCommand = (raw) => {
-  const [command, ...rest] = raw.trim().split(/\s+/);
-  const argument = rest.join(" ");
-  switch (command.toLowerCase()) {
-    case "":
-      return false;
-    case "theme":
-      if (!argument) {
-        feedback.textContent = `theme: ${theme}`;
-        return false;
-      }
-      if (!applyTheme(argument.toLowerCase(), true)) {
-        feedback.textContent = `unknown theme: ${argument}`;
-        return false;
-      }
-      return true;
-    case "info":
-    case "links":
-    case "contact":
-      activate("info");
-      return true;
-    case "projects":
-    case "guidelines":
-    case "template":
-      activate(command.toLowerCase());
-      return true;
-    case "search":
-    case "filter":
-      closeDialog(commandDialog);
-      openSearch(argument);
-      return false;
-    case "open":
-      if (!openProject(argument)) {
-        feedback.textContent = `unknown project: ${argument}`;
-        return false;
-      }
-      return true;
-    case "help":
-      closeDialog(commandDialog);
-      openHelp();
-      return false;
-    case "q":
-    case "close":
-      closeDialog(commandDialog);
-      return false;
-    default:
-      feedback.textContent = `unknown command: ${command}`;
-      return false;
-  }
-};
-
-document.getElementById("command-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (runCommand(commandInput.value)) closeDialog(commandDialog);
-});
-
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (helpDialog.open || commandDialog.open || searchDialog.open) return;
+  if (helpDialog.open || searchDialog.open) return;
   const target = event.target;
   const editable = target instanceof Element ? target.closest("input, textarea, select, [contenteditable]") : null;
   if (editable && !editable.closest("dialog:not([open])")) return;
@@ -705,7 +619,6 @@ document.addEventListener("keydown", (event) => {
   const doc = activeDoc();
 
   if (key === "?") { event.preventDefault(); openHelp(); return; }
-  if (key === ":") { event.preventDefault(); openCommand(); return; }
   if (key === "/") { event.preventDefault(); openSearch(); return; }
   if (key === "ArrowLeft") { event.preventDefault(); stepTab(-1); return; }
   if (key === "ArrowRight") { event.preventDefault(); stepTab(1); return; }
@@ -718,6 +631,12 @@ document.addEventListener("keydown", (event) => {
   }
   if (key === "t") { event.preventDefault(); cycleTheme(1); return; }
   if (key === "T") { event.preventDefault(); cycleTheme(-1); return; }
+  if (key === "r" || key === "R") {
+    event.preventDefault();
+    if (key === "r") location.reload();
+    else bustPreviews();
+    return;
+  }
   if (key === "d" || key === "u") {
     event.preventDefault();
     const direction = key === "d" ? 1 : -1;
